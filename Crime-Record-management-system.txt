@@ -1,0 +1,2309 @@
+-- 1. PoliceStations Table
+CREATE TABLE PoliceStations (
+    station_id INT PRIMARY KEY,
+    station_name VARCHAR(100) not null unique,
+    location VARCHAR(100) not null unique,
+    phone_number VARCHAR(15) not null unique,
+    inspector_name VARCHAR(100) not null,
+    district VARCHAR(100)not null
+); 
+
+INSERT INTO PoliceStations
+(station_id, station_name, location, phone_number, inspector_name, district)
+VALUES
+(1,'Central Police Station 1','Anna Nagar','9876500001','Ramesh Kumar','Chennai'),
+(2,'Central Police Station 2','T Nagar','9876500002','Suresh Babu','Chennai'),
+(3,'Central Police Station 3','Velachery','9876500003','Arun Kumar','Chennai'),
+(4,'Central Police Station 4','Tambaram','9876500004','Vijay Raj','Chennai'),
+(5,'Central Police Station 5','Adyar','9876500005','Karthik Kumar','Chennai'),
+(6,'Central Police Station 6','Porur','9876500006','Senthil Kumar','Chennai'),
+(7,'Central Police Station 7','Guindy','9876500007','Ajith Kumar','Chennai'),
+(8,'Central Police Station 8','Kodambakkam','9876500008','Praveen Raj','Chennai'),
+(9,'Central Police Station 9','Avadi','9876500009','Deepak Kumar','Chennai'),
+(10,'Central Police Station 10','Ambattur','9876500010','Hari Prasad','Chennai'),
+
+(11,'North Police Station 11','KK Nagar','9876500011','Rajesh Kumar','Madurai'),
+(12,'North Police Station 12','Melur','9876500012','Sathish Kumar','Madurai'),
+(13,'North Police Station 13','Thiruparankundram','9876500013','Mohan Raj','Madurai'),
+(14,'North Police Station 14','Anna Bus Stand','9876500014','Ravi Kumar','Madurai'),
+(15,'North Police Station 15','Palanganatham','9876500015','Ganesh Kumar','Madurai'),
+(16,'North Police Station 16','Tallakulam','9876500016','Saravanan','Madurai'),
+(17,'North Police Station 17','Simmakkal','9876500017','Vinod Kumar','Madurai'),
+(18,'North Police Station 18','Goripalayam','9876500018','Balaji Kumar','Madurai'),
+(19,'North Police Station 19','Arappalayam','9876500019','Murugan','Madurai'),
+(20,'North Police Station 20','Villapuram','9876500020','Baskar Raj','Madurai'),
+
+(21,'East Police Station 21','RS Puram','9876500021','Naveen Kumar','Coimbatore'),
+(22,'East Police Station 22','Gandhipuram','9876500022','Kishore Kumar','Coimbatore'),
+(23,'East Police Station 23','Peelamedu','9876500023','Dinesh Kumar','Coimbatore'),
+(24,'East Police Station 24','Singanallur','9876500024','Prakash Raj','Coimbatore'),
+(25,'East Police Station 25','Saibaba Colony','9876500025','Raghavan','Coimbatore'),
+(26,'East Police Station 26','Saravanampatti','9876500026','Muthu Kumar','Coimbatore'),
+(27,'East Police Station 27','Ukkadam','9876500027','Hari Kumar','Coimbatore'),
+(28,'East Police Station 28','Town Hall','9876500028','Siva Kumar','Coimbatore'),
+(29,'East Police Station 29','Kuniyamuthur','9876500029','Arvind Kumar','Coimbatore'),
+(30,'East Police Station 30','Podanur','9876500030','Loganathan','Coimbatore'),
+
+(31,'South Police Station 31','Srirangam','9876500031','Kannan','Trichy'),
+(32,'South Police Station 32','Thillai Nagar','9876500032','Raja Kumar','Trichy'),
+(33,'South Police Station 33','Woraiyur','9876500033','Sudhakar','Trichy'),
+(34,'South Police Station 34','Cantonment','9876500034','Nithyanandam','Trichy'),
+(35,'South Police Station 35','K K Nagar','9876500035','Arul Kumar','Trichy'),
+(36,'South Police Station 36','Samayapuram','9876500036','Sarath Kumar','Trichy'),
+(37,'South Police Station 37','Thuvakudi','9876500037','Magesh Kumar','Trichy'),
+(38,'South Police Station 38','Lalgudi','9876500038','Ravi Chandran','Trichy'),
+(39,'South Police Station 39','Manapparai','9876500039','Vimal Raj','Trichy'),
+(40,'South Police Station 40','Musiri','9876500040','Anand Kumar','Trichy'),
+
+(41,'West Police Station 41','Fairlands','9876500041','Jeevan Kumar','Salem'),
+(42,'West Police Station 42','Suramangalam','9876500042','Kumaravel','Salem'),
+(43,'West Police Station 43','Hasthampatti','9876500043','Madhan Kumar','Salem'),
+(44,'West Police Station 44','Ammapet','9876500044','Prabhu Kumar','Salem'),
+(45,'West Police Station 45','Attur','9876500045','Suresh Raj','Salem'),
+(46,'West Police Station 46','Mettur','9876500046','Dharani Kumar','Salem'),
+(47,'West Police Station 47','Edappadi','9876500047','Hariharan','Salem'),
+(48,'West Police Station 48','Omalur','9876500048','Sathya Raj','Salem'),
+(49,'West Police Station 49','Yercaud','9876500049','Karthikeyan','Salem'),
+(50,'West Police Station 50','Valapady','9876500050','Ramesh Babu','Salem'),
+(51,'Central Police Station 51','Erode Central','9876500051','Raj Kumar','Erode'),
+(52,'Central Police Station 52','Perundurai','9876500052','Sathish Kumar','Erode'),
+(53,'Central Police Station 53','Gobichettipalayam','9876500053','Murugan','Erode'),
+(54,'Central Police Station 54','Bhavani','9876500054','Manoj Kumar','Erode'),
+(55,'Central Police Station 55','Chennimalai','9876500055','Karthik Raj','Erode'),
+(56,'Central Police Station 56','Anthiyur','9876500056','Hari Kumar','Erode'),
+(57,'Central Police Station 57','Kodumudi','9876500057','Siva Kumar','Erode'),
+(58,'Central Police Station 58','Sathyamangalam','9876500058','Ravi Kumar','Erode'),
+(59,'Central Police Station 59','Modakurichi','9876500059','Ganesh Kumar','Erode'),
+(60,'Central Police Station 60','Nambiyur','9876500060','Ajith Kumar','Erode'),
+
+(61,'North Police Station 61','Palayamkottai','9876500061','Saravanan','Tirunelveli'),
+(62,'North Police Station 62','Tenkasi','9876500062','Dinesh Kumar','Tirunelveli'),
+(63,'North Police Station 63','Ambasamudram','9876500063','Balaji Kumar','Tirunelveli'),
+(64,'North Police Station 64','Sankarankovil','9876500064','Prakash Raj','Tirunelveli'),
+(65,'North Police Station 65','Alangulam','9876500065','Raghavan','Tirunelveli'),
+(66,'North Police Station 66','Cheranmahadevi','9876500066','Muthu Kumar','Tirunelveli'),
+(67,'North Police Station 67','Nanguneri','9876500067','Hari Prasad','Tirunelveli'),
+(68,'North Police Station 68','Kadayanallur','9876500068','Arvind Kumar','Tirunelveli'),
+(69,'North Police Station 69','Shenkottai','9876500069','Sudhakar','Tirunelveli'),
+(70,'North Police Station 70','Veerakeralamputhur','9876500070','Anand Kumar','Tirunelveli'),
+
+(71,'East Police Station 71','Katpadi','9876500071','Jeevan Kumar','Vellore'),
+(72,'East Police Station 72','Gudiyatham','9876500072','Kumaravel','Vellore'),
+(73,'East Police Station 73','Ranipet','9876500073','Madhan Kumar','Vellore'),
+(74,'East Police Station 74','Arcot','9876500074','Prabhu Kumar','Vellore'),
+(75,'East Police Station 75','Walajapet','9876500075','Suresh Raj','Vellore'),
+(76,'East Police Station 76','Arakkonam','9876500076','Hariharan','Vellore'),
+(77,'East Police Station 77','Ambur','9876500077','Sathya Raj','Vellore'),
+(78,'East Police Station 78','Vaniyambadi','9876500078','Karthikeyan','Vellore'),
+(79,'East Police Station 79','Pernambut','9876500079','Ramesh Babu','Vellore'),
+(80,'East Police Station 80','Melvisharam','9876500080','Rajesh Kumar','Vellore'),
+
+(81,'South Police Station 81','Kumbakonam','9876500081','Sathish Kumar','Thanjavur'),
+(82,'South Police Station 82','Pattukkottai','9876500082','Murugan','Thanjavur'),
+(83,'South Police Station 83','Orathanadu','9876500083','Manoj Kumar','Thanjavur'),
+(84,'South Police Station 84','Ayyampettai','9876500084','Karthik Raj','Thanjavur'),
+(85,'South Police Station 85','Thiruvaiyaru','9876500085','Hari Kumar','Thanjavur'),
+(86,'South Police Station 86','Adirampattinam','9876500086','Siva Kumar','Thanjavur'),
+(87,'South Police Station 87','Papanasam','9876500087','Ravi Kumar','Thanjavur'),
+(88,'South Police Station 88','Peravurani','9876500088','Ganesh Kumar','Thanjavur'),
+(89,'South Police Station 89','Thirukattupalli','9876500089','Ajith Kumar','Thanjavur'),
+(90,'South Police Station 90','Vallam','9876500090','Saravanan','Thanjavur'),
+
+(91,'West Police Station 91','Palani','9876500091','Dinesh Kumar','Dindigul'),
+(92,'West Police Station 92','Oddanchatram','9876500092','Balaji Kumar','Dindigul'),
+(93,'West Police Station 93','Nilakottai','9876500093','Prakash Raj','Dindigul'),
+(94,'West Police Station 94','Batlagundu','9876500094','Raghavan','Dindigul'),
+(95,'West Police Station 95','Natham','9876500095','Muthu Kumar','Dindigul'),
+(96,'West Police Station 96','Vedasandur','9876500096','Hari Prasad','Dindigul'),
+(97,'West Police Station 97','Kodaikanal','9876500097','Arvind Kumar','Dindigul'),
+(98,'West Police Station 98','Athoor','9876500098','Sudhakar','Dindigul'),
+(99,'West Police Station 99','Gujiliamparai','9876500099','Anand Kumar','Dindigul'),
+(100,'West Police Station 100','Reddiarchatram','9876500100','Jeevan Kumar','Dindigul'),
+(101,'Central Police Station 101','Thoothukudi Central','9876500101','Arul Kumar','Thoothukudi'),
+(102,'Central Police Station 102','Kovilpatti','9876500102','Naveen Raj','Thoothukudi'),
+(103,'Central Police Station 103','Tiruchendur','9876500103','Vinod Kumar','Thoothukudi'),
+(104,'Central Police Station 104','Ettayapuram','9876500104','Kishore Kumar','Thoothukudi'),
+(105,'Central Police Station 105','Kayalpattinam','9876500105','Prakash Kumar','Thoothukudi'),
+(106,'Central Police Station 106','Vilathikulam','9876500106','Ramesh Kumar','Thoothukudi'),
+(107,'Central Police Station 107','Srivaikundam','9876500107','Suresh Babu','Thoothukudi'),
+(108,'Central Police Station 108','Ottapidaram','9876500108','Saravanan','Thoothukudi'),
+(109,'Central Police Station 109','Sathankulam','9876500109','Dinesh Kumar','Thoothukudi'),
+(110,'Central Police Station 110','Kulasekarapattinam','9876500110','Balaji Kumar','Thoothukudi'),
+
+(111,'North Police Station 111','Tiruppur Central','9876500111','Rajesh Kumar','Tiruppur'),
+(112,'North Police Station 112','Avinashi','9876500112','Madhan Kumar','Tiruppur'),
+(113,'North Police Station 113','Palladam','9876500113','Murugan','Tiruppur'),
+(114,'North Police Station 114','Dharapuram','9876500114','Hari Kumar','Tiruppur'),
+(115,'North Police Station 115','Udumalpet','9876500115','Siva Kumar','Tiruppur'),
+(116,'North Police Station 116','Kangeyam','9876500116','Ravi Kumar','Tiruppur'),
+(117,'North Police Station 117','Madathukulam','9876500117','Ganesh Kumar','Tiruppur'),
+(118,'North Police Station 118','Pooluvapatti','9876500118','Ajith Kumar','Tiruppur'),
+(119,'North Police Station 119','Velampalayam','9876500119','Sarath Kumar','Tiruppur'),
+(120,'North Police Station 120','Mangalam','9876500120','Anand Kumar','Tiruppur'),
+
+(121,'East Police Station 121','Karur Central','9876500121','Raghavan','Karur'),
+(122,'East Police Station 122','Kulithalai','9876500122','Muthu Kumar','Karur'),
+(123,'East Police Station 123','Krishnarayapuram','9876500123','Hari Prasad','Karur'),
+(124,'East Police Station 124','Aravakurichi','9876500124','Arvind Kumar','Karur'),
+(125,'East Police Station 125','Pugalur','9876500125','Sudhakar','Karur'),
+(126,'East Police Station 126','Thanthoni','9876500126','Anand Kumar','Karur'),
+(127,'East Police Station 127','Paramathi','9876500127','Jeevan Kumar','Karur'),
+(128,'East Police Station 128','Vangal','9876500128','Kumaravel','Karur'),
+(129,'East Police Station 129','Mayanur','9876500129','Prabhu Kumar','Karur'),
+(130,'East Police Station 130','Nerur','9876500130','Suresh Raj','Karur'),
+
+(131,'South Police Station 131','Namakkal Central','9876500131','Hariharan','Namakkal'),
+(132,'South Police Station 132','Rasipuram','9876500132','Sathya Raj','Namakkal'),
+(133,'South Police Station 133','Tiruchengode','9876500133','Karthikeyan','Namakkal'),
+(134,'South Police Station 134','Paramathi Velur','9876500134','Ramesh Babu','Namakkal'),
+(135,'South Police Station 135','Kolli Hills','9876500135','Raj Kumar','Namakkal'),
+(136,'South Police Station 136','Senthamangalam','9876500136','Sathish Kumar','Namakkal'),
+(137,'South Police Station 137','Mohanur','9876500137','Murugan','Namakkal'),
+(138,'South Police Station 138','Puduchatram','9876500138','Manoj Kumar','Namakkal'),
+(139,'South Police Station 139','Kabilarmalai','9876500139','Karthik Raj','Namakkal'),
+(140,'South Police Station 140','Erumaipatti','9876500140','Hari Kumar','Namakkal'),
+
+(141,'West Police Station 141','Kanchipuram Central','9876500141','Siva Kumar','Kanchipuram'),
+(142,'West Police Station 142','Uthiramerur','9876500142','Ravi Kumar','Kanchipuram'),
+(143,'West Police Station 143','Sriperumbudur','9876500143','Ganesh Kumar','Kanchipuram'),
+(144,'West Police Station 144','Tambaram East','9876500144','Ajith Kumar','Kanchipuram'),
+(145,'West Police Station 145','Chromepet','9876500145','Saravanan','Kanchipuram'),
+(146,'West Police Station 146','Pallavaram','9876500146','Dinesh Kumar','Kanchipuram'),
+(147,'West Police Station 147','Guduvancheri','9876500147','Balaji Kumar','Kanchipuram'),
+(148,'West Police Station 148','Maraimalai Nagar','9876500148','Prakash Raj','Kanchipuram'),
+(149,'West Police Station 149','Chengalpattu','9876500149','Raghavan','Kanchipuram'),
+(150,'West Police Station 150','Madurantakam','9876500150','Muthu Kumar','Kanchipuram'),
+
+(151,'Central Police Station 151','Cuddalore Central','9876500151','Arun Kumar','Cuddalore'),
+(152,'Central Police Station 152','Panruti','9876500152','Vijay Kumar','Cuddalore'),
+(153,'Central Police Station 153','Neyveli','9876500153','Karthik Raj','Cuddalore'),
+(154,'Central Police Station 154','Chidambaram','9876500154','Senthil Kumar','Cuddalore'),
+(155,'Central Police Station 155','Virudhachalam','9876500155','Ajith Kumar','Cuddalore'),
+(156,'Central Police Station 156','Bhuvanagiri','9876500156','Praveen Raj','Cuddalore'),
+(157,'Central Police Station 157','Kurinjipadi','9876500157','Deepak Kumar','Cuddalore'),
+(158,'Central Police Station 158','Parangipettai','9876500158','Hari Prasad','Cuddalore'),
+(159,'Central Police Station 159','Vadalur','9876500159','Rajesh Kumar','Cuddalore'),
+(160,'Central Police Station 160','Mangalampet','9876500160','Sathish Kumar','Cuddalore'),
+
+(161,'North Police Station 161','Nagapattinam Central','9876500161','Mohan Raj','Nagapattinam'),
+(162,'North Police Station 162','Mayiladuthurai','9876500162','Ravi Kumar','Nagapattinam'),
+(163,'North Police Station 163','Sirkazhi','9876500163','Ganesh Kumar','Nagapattinam'),
+(164,'North Police Station 164','Vedaranyam','9876500164','Saravanan','Nagapattinam'),
+(165,'North Police Station 165','Tharangambadi','9876500165','Vinod Kumar','Nagapattinam'),
+(166,'North Police Station 166','Kilvelur','9876500166','Balaji Kumar','Nagapattinam'),
+(167,'North Police Station 167','Manalmedu','9876500167','Prakash Raj','Nagapattinam'),
+(168,'North Police Station 168','Kollidam','9876500168','Raghavan','Nagapattinam'),
+(169,'North Police Station 169','Porayar','9876500169','Muthu Kumar','Nagapattinam'),
+(170,'North Police Station 170','Thirukadaiyur','9876500170','Arvind Kumar','Nagapattinam'),
+
+(171,'East Police Station 171','Dharmapuri Central','9876500171','Sudhakar','Dharmapuri'),
+(172,'East Police Station 172','Palacode','9876500172','Anand Kumar','Dharmapuri'),
+(173,'East Police Station 173','Harur','9876500173','Jeevan Kumar','Dharmapuri'),
+(174,'East Police Station 174','Pennagaram','9876500174','Kumaravel','Dharmapuri'),
+(175,'East Police Station 175','Pappireddipatti','9876500175','Prabhu Kumar','Dharmapuri'),
+(176,'East Police Station 176','Karimangalam','9876500176','Suresh Raj','Dharmapuri'),
+(177,'East Police Station 177','Nallampalli','9876500177','Hariharan','Dharmapuri'),
+(178,'East Police Station 178','Kadathur','9876500178','Sathya Raj','Dharmapuri'),
+(179,'East Police Station 179','Bommidi','9876500179','Karthikeyan','Dharmapuri'),
+(180,'East Police Station 180','Morappur','9876500180','Ramesh Babu','Dharmapuri'),
+
+(181,'South Police Station 181','Krishnagiri Central','9876500181','Raj Kumar','Krishnagiri'),
+(182,'South Police Station 182','Hosur','9876500182','Sathish Kumar','Krishnagiri'),
+(183,'South Police Station 183','Denkanikottai','9876500183','Murugan','Krishnagiri'),
+(184,'South Police Station 184','Uthangarai','9876500184','Manoj Kumar','Krishnagiri'),
+(185,'South Police Station 185','Bargur','9876500185','Karthik Raj','Krishnagiri'),
+(186,'South Police Station 186','Mathur','9876500186','Hari Kumar','Krishnagiri'),
+(187,'South Police Station 187','Kaveripattinam','9876500187','Siva Kumar','Krishnagiri'),
+(188,'South Police Station 188','Shoolagiri','9876500188','Ravi Kumar','Krishnagiri'),
+(189,'South Police Station 189','Kelamangalam','9876500189','Ganesh Kumar','Krishnagiri'),
+(190,'South Police Station 190','Pochampalli','9876500190','Ajith Kumar','Krishnagiri'),
+
+(191,'West Police Station 191','Villupuram Central','9876500191','Saravanan','Villupuram'),
+(192,'West Police Station 192','Tindivanam','9876500192','Dinesh Kumar','Villupuram'),
+(193,'West Police Station 193','Gingee','9876500193','Balaji Kumar','Villupuram'),
+(194,'West Police Station 194','Kallakurichi','9876500194','Prakash Raj','Villupuram'),
+(195,'West Police Station 195','Ulundurpet','9876500195','Raghavan','Villupuram'),
+(196,'West Police Station 196','Vanur','9876500196','Muthu Kumar','Villupuram'),
+(197,'West Police Station 197','Marakkanam','9876500197','Arvind Kumar','Villupuram'),
+(198,'West Police Station 198','Sankarapuram','9876500198','Sudhakar','Villupuram'),
+(199,'West Police Station 199','Thiruvennainallur','9876500199','Anand Kumar','Villupuram'),
+(200,'West Police Station 200','Vikravandi','9876500200','Jeevan Kumar','Villupuram'),
+(201,'Central Police Station 201','Sivagangai Central','9876500201','Arul Raj','Sivagangai'),
+(202,'Central Police Station 202','Karaikudi','9876500202','Naveen Kumar','Sivagangai'),
+(203,'Central Police Station 203','Devakottai','9876500203','Vinod Kumar','Sivagangai'),
+(204,'Central Police Station 204','Manamadurai','9876500204','Kishore Kumar','Sivagangai'),
+(205,'Central Police Station 205','Tirupathur','9876500205','Prakash Kumar','Sivagangai'),
+(206,'Central Police Station 206','Kalaiyarkovil','9876500206','Ramesh Kumar','Sivagangai'),
+(207,'Central Police Station 207','Ilayangudi','9876500207','Suresh Babu','Sivagangai'),
+(208,'Central Police Station 208','Singampunari','9876500208','Saravanan','Sivagangai'),
+(209,'Central Police Station 209','Kallal','9876500209','Dinesh Kumar','Sivagangai'),
+(210,'Central Police Station 210','Kannangudi','9876500210','Balaji Kumar','Sivagangai'),
+
+(211,'North Police Station 211','Ramanathapuram Central','9876500211','Rajesh Kumar','Ramanathapuram'),
+(212,'North Police Station 212','Paramakudi','9876500212','Madhan Kumar','Ramanathapuram'),
+(213,'North Police Station 213','Rameswaram','9876500213','Murugan','Ramanathapuram'),
+(214,'North Police Station 214','Kamuthi','9876500214','Hari Kumar','Ramanathapuram'),
+(215,'North Police Station 215','Mudukulathur','9876500215','Siva Kumar','Ramanathapuram'),
+(216,'North Police Station 216','Keelakarai','9876500216','Ravi Kumar','Ramanathapuram'),
+(217,'North Police Station 217','Sayalkudi','9876500217','Ganesh Kumar','Ramanathapuram'),
+(218,'North Police Station 218','Thiruvadanai','9876500218','Ajith Kumar','Ramanathapuram'),
+(219,'North Police Station 219','Mandapam','9876500219','Sarath Kumar','Ramanathapuram'),
+(220,'North Police Station 220','Uchipuli','9876500220','Anand Kumar','Ramanathapuram'),
+
+(221,'East Police Station 221','Pudukkottai Central','9876500221','Raghavan','Pudukkottai'),
+(222,'East Police Station 222','Aranthangi','9876500222','Muthu Kumar','Pudukkottai'),
+(223,'East Police Station 223','Alangudi','9876500223','Hari Prasad','Pudukkottai'),
+(224,'East Police Station 224','Keeranur','9876500224','Arvind Kumar','Pudukkottai'),
+(225,'East Police Station 225','Iluppur','9876500225','Sudhakar','Pudukkottai'),
+(226,'East Police Station 226','Avudaiyarkoil','9876500226','Anand Kumar','Pudukkottai'),
+(227,'East Police Station 227','Manamelkudi','9876500227','Jeevan Kumar','Pudukkottai'),
+(228,'East Police Station 228','Ponnamaravathi','9876500228','Kumaravel','Pudukkottai'),
+(229,'East Police Station 229','Gandarvakottai','9876500229','Prabhu Kumar','Pudukkottai'),
+(230,'East Police Station 230','Kulathur','9876500230','Suresh Raj','Pudukkottai'),
+
+(231,'South Police Station 231','Perambalur Central','9876500231','Hariharan','Perambalur'),
+(232,'South Police Station 232','Kunnam','9876500232','Sathya Raj','Perambalur'),
+(233,'South Police Station 233','Veppanthattai','9876500233','Karthikeyan','Perambalur'),
+(234,'South Police Station 234','Alathur','9876500234','Ramesh Babu','Perambalur'),
+(235,'South Police Station 235','Labbaikudikadu','9876500235','Raj Kumar','Perambalur'),
+(236,'South Police Station 236','Poolambadi','9876500236','Sathish Kumar','Perambalur'),
+(237,'South Police Station 237','Kurumbalur','9876500237','Murugan','Perambalur'),
+(238,'South Police Station 238','Padalur','9876500238','Manoj Kumar','Perambalur'),
+(239,'South Police Station 239','Veppur','9876500239','Karthik Raj','Perambalur'),
+(240,'South Police Station 240','Esanai','9876500240','Hari Kumar','Perambalur'),
+
+(241,'West Police Station 241','Ariyalur Central','9876500241','Siva Kumar','Ariyalur'),
+(242,'West Police Station 242','Jayankondam','9876500242','Ravi Kumar','Ariyalur'),
+(243,'West Police Station 243','Sendurai','9876500243','Ganesh Kumar','Ariyalur'),
+(244,'West Police Station 244','Udayarpalayam','9876500244','Ajith Kumar','Ariyalur'),
+(245,'West Police Station 245','Andimadam','9876500245','Saravanan','Ariyalur'),
+(246,'West Police Station 246','Varadarajanpettai','9876500246','Dinesh Kumar','Ariyalur'),
+(247,'West Police Station 247','Keelapalur','9876500247','Balaji Kumar','Ariyalur'),
+(248,'West Police Station 248','Meensurutti','9876500248','Prakash Raj','Ariyalur'),
+(249,'West Police Station 249','T Palur','9876500249','Raghavan','Ariyalur'),
+(250,'West Police Station 250','Thirumanur','9876500250','Muthu Kumar','Ariyalur'),
+
+(251,'Central Police Station 251','Nilgiris Central','9876500251','Arun Kumar','Nilgiris'),
+(252,'Central Police Station 252','Ooty','9876500252','Vijay Kumar','Nilgiris'),
+(253,'Central Police Station 253','Coonoor','9876500253','Karthik Raj','Nilgiris'),
+(254,'Central Police Station 254','Kotagiri','9876500254','Senthil Kumar','Nilgiris'),
+(255,'Central Police Station 255','Gudalur','9876500255','Ajith Kumar','Nilgiris'),
+(256,'Central Police Station 256','Pandalur','9876500256','Praveen Raj','Nilgiris'),
+(257,'Central Police Station 257','Ketti','9876500257','Deepak Kumar','Nilgiris'),
+(258,'Central Police Station 258','Lovedale','9876500258','Hari Prasad','Nilgiris'),
+(259,'Central Police Station 259','Wellington','9876500259','Rajesh Kumar','Nilgiris'),
+(260,'Central Police Station 260','Masinagudi','9876500260','Sathish Kumar','Nilgiris'),
+
+(261,'North Police Station 261','Virudhunagar Central','9876500261','Mohan Raj','Virudhunagar'),
+(262,'North Police Station 262','Sivakasi','9876500262','Ravi Kumar','Virudhunagar'),
+(263,'North Police Station 263','Rajapalayam','9876500263','Ganesh Kumar','Virudhunagar'),
+(264,'North Police Station 264','Aruppukkottai','9876500264','Saravanan','Virudhunagar'),
+(265,'North Police Station 265','Sattur','9876500265','Vinod Kumar','Virudhunagar'),
+(266,'North Police Station 266','Srivilliputhur','9876500266','Balaji Kumar','Virudhunagar'),
+(267,'North Police Station 267','Watrap','9876500267','Prakash Raj','Virudhunagar'),
+(268,'North Police Station 268','Kariapatti','9876500268','Raghavan','Virudhunagar'),
+(269,'North Police Station 269','Tiruchuli','9876500269','Muthu Kumar','Virudhunagar'),
+(270,'North Police Station 270','Mamsapuram','9876500270','Arvind Kumar','Virudhunagar'),
+
+(271,'East Police Station 271','Tenkasi Central','9876500271','Sudhakar','Tenkasi'),
+(272,'East Police Station 272','Courtallam','9876500272','Anand Kumar','Tenkasi'),
+(273,'East Police Station 273','Sengottai','9876500273','Jeevan Kumar','Tenkasi'),
+(274,'East Police Station 274','Ayikudi','9876500274','Kumaravel','Tenkasi'),
+(275,'East Police Station 275','Alangulam East','9876500275','Prabhu Kumar','Tenkasi'),
+(276,'East Police Station 276','Surandai','9876500276','Suresh Raj','Tenkasi'),
+(277,'East Police Station 277','Shencottah','9876500277','Hariharan','Tenkasi'),
+(278,'East Police Station 278','Puliangudi','9876500278','Sathya Raj','Tenkasi'),
+(279,'East Police Station 279','Sivagiri','9876500279','Karthikeyan','Tenkasi'),
+(280,'East Police Station 280','Vasudevanallur','9876500280','Ramesh Babu','Tenkasi'),
+
+(281,'South Police Station 281','Kallakurichi Central','9876500281','Raj Kumar','Kallakurichi'),
+(282,'South Police Station 282','Chinnasalem','9876500282','Sathish Kumar','Kallakurichi'),
+(283,'South Police Station 283','Sankarapuram South','9876500283','Murugan','Kallakurichi'),
+(284,'South Police Station 284','Ulundurpet South','9876500284','Manoj Kumar','Kallakurichi'),
+(285,'South Police Station 285','Thiyagadurgam','9876500285','Karthik Raj','Kallakurichi'),
+(286,'South Police Station 286','Rishivandiyam','9876500286','Hari Kumar','Kallakurichi'),
+(287,'South Police Station 287','Kalvarayan Hills','9876500287','Siva Kumar','Kallakurichi'),
+(288,'South Police Station 288','Manalurpet','9876500288','Ravi Kumar','Kallakurichi'),
+(289,'South Police Station 289','Vadaponparappi','9876500289','Ganesh Kumar','Kallakurichi'),
+(290,'South Police Station 290','Tirukoilur','9876500290','Ajith Kumar','Kallakurichi'),
+
+(291,'West Police Station 291','Mayiladuthurai Central','9876500291','Saravanan','Mayiladuthurai'),
+(292,'West Police Station 292','Sembanarkoil','9876500292','Dinesh Kumar','Mayiladuthurai'),
+(293,'West Police Station 293','Kuthalam','9876500293','Balaji Kumar','Mayiladuthurai'),
+(294,'West Police Station 294','Manalmedu East','9876500294','Prakash Raj','Mayiladuthurai'),
+(295,'West Police Station 295','Tharangambadi West','9876500295','Raghavan','Mayiladuthurai'),
+(296,'West Police Station 296','Komal','9876500296','Muthu Kumar','Mayiladuthurai'),
+(297,'West Police Station 297','Poraiyar','9876500297','Arvind Kumar','Mayiladuthurai'),
+(298,'West Police Station 298','Poompuhar','9876500298','Sudhakar','Mayiladuthurai'),
+(299,'West Police Station 299','Vaitheeswarankoil','9876500299','Anand Kumar','Mayiladuthurai'),
+(300,'West Police Station 300','Thirukadaiyur East','9876500300','Jeevan Kumar','Mayiladuthurai');
+
+select * from PoliceStations;
+
+-- 2. Officers Table
+CREATE TABLE Officers (
+    officer_id INT PRIMARY KEY,
+    officer_name VARCHAR(100) NOT NULL,
+    rank_name VARCHAR(50) NOT NULL,
+    gender VARCHAR(10) NOT NULL,
+    phone_number VARCHAR(15) NOT NULL UNIQUE,
+    station_id INT NOT NULL UNIQUE,
+    joining_date DATE NOT NULL,
+    FOREIGN KEY (station_id) REFERENCES PoliceStations(station_id)
+);
+
+-- Officers Data for PoliceStations 1 to 300
+
+INSERT INTO Officers
+(officer_id, officer_name, rank_name, gender, phone_number, station_id, joining_date)
+VALUES
+(1,'Arun Kumar','Inspector','Male','9000000001',1,'2018-01-12'),
+(2,'Suresh Babu','Sub Inspector','Male','9000000002',2,'2019-02-15'),
+(3,'Deepa Sharma','DSP','Female','9000000003',3,'2017-03-20'),
+(4,'Karthik Raj','Constable','Male','9000000004',4,'2020-04-10'),
+(5,'Praveen Kumar','Inspector','Male','9000000005',5,'2016-05-18'),
+(6,'Anitha Devi','Sub Inspector','Female','9000000006',6,'2019-06-11'),
+(7,'Vijay Kumar','DSP','Male','9000000007',7,'2015-07-25'),
+(8,'Saravanan','Constable','Male','9000000008',8,'2021-08-19'),
+(9,'Mohan Raj','Inspector','Male','9000000009',9,'2018-09-09'),
+(10,'Priya Raman','Sub Inspector','Female','9000000010',10,'2020-10-30'),
+
+(11,'Hari Prasad','DSP','Male','9000000011',11,'2017-11-12'),
+(12,'Ajith Kumar','Constable','Male','9000000012',12,'2019-12-21'),
+(13,'Ravi Chandran','Inspector','Male','9000000013',13,'2016-01-15'),
+(14,'Balaji Kumar','Sub Inspector','Male','9000000014',14,'2021-02-14'),
+(15,'Deepika','DSP','Female','9000000015',15,'2015-03-22'),
+(16,'Rajesh Kumar','Constable','Male','9000000016',16,'2022-04-17'),
+(17,'Sathya Raj','Inspector','Male','9000000017',17,'2018-05-29'),
+(18,'Murugan','Sub Inspector','Male','9000000018',18,'2019-06-09'),
+(19,'Kishore Kumar','DSP','Male','9000000019',19,'2014-07-13'),
+(20,'Anand Kumar','Constable','Male','9000000020',20,'2020-08-16'),
+
+(21,'Naveen Raj','Inspector','Male','9000000021',21,'2017-09-10'),
+(22,'Raghavan','Sub Inspector','Male','9000000022',22,'2019-10-12'),
+(23,'Muthu Kumar','DSP','Male','9000000023',23,'2016-11-11'),
+(24,'Dinesh Kumar','Constable','Male','9000000024',24,'2021-12-18'),
+(25,'Sudhakar','Inspector','Male','9000000025',25,'2015-01-08'),
+(26,'Jeevan Kumar','Sub Inspector','Male','9000000026',26,'2018-02-26'),
+(27,'Hariharan','DSP','Male','9000000027',27,'2017-03-19'),
+(28,'Vinod Kumar','Constable','Male','9000000028',28,'2022-04-23'),
+(29,'Ganesh Kumar','Inspector','Male','9000000029',29,'2019-05-27'),
+(30,'Sivakumar','Sub Inspector','Male','9000000030',30,'2020-06-30'),
+(31,'Arul Kumar','DSP','Male','9000000031',31,'2018-07-12'),
+(32,'Naveen Kumar','Constable','Male','9000000032',32,'2019-08-14'),
+(33,'Vignesh Raj','Inspector','Male','9000000033',33,'2017-09-20'),
+(34,'Karthik Kumar','Sub Inspector','Male','9000000034',34,'2020-10-11'),
+(35,'Prabhu Raj','DSP','Male','9000000035',35,'2016-11-18'),
+(36,'Anbu Selvan','Constable','Male','9000000036',36,'2019-12-09'),
+(37,'Ramesh Kumar','Inspector','Male','9000000037',37,'2015-01-25'),
+(38,'Dharani Kumar','Sub Inspector','Male','9000000038',38,'2021-02-17'),
+(39,'Madhan Raj','DSP','Male','9000000039',39,'2018-03-07'),
+(40,'Priyadharshini','Constable','Female','9000000040',40,'2020-04-28'),
+
+(41,'Hari Kumar','Inspector','Male','9000000041',41,'2017-05-11'),
+(42,'Sarath Kumar','Sub Inspector','Male','9000000042',42,'2019-06-15'),
+(43,'Jeeva','DSP','Male','9000000043',43,'2016-07-18'),
+(44,'Raja Sekar','Constable','Male','9000000044',44,'2021-08-20'),
+(45,'Balamurugan','Inspector','Male','9000000045',45,'2015-09-29'),
+(46,'Suresh Raj','Sub Inspector','Male','9000000046',46,'2018-10-10'),
+(47,'Loganathan','DSP','Male','9000000047',47,'2017-11-14'),
+(48,'Ajay Kumar','Constable','Male','9000000048',48,'2022-12-23'),
+(49,'Muthukumar','Inspector','Male','9000000049',49,'2019-01-27'),
+(50,'Prakash Kumar','Sub Inspector','Male','9000000050',50,'2020-02-19'),
+
+(51,'Arvind Raj','DSP','Male','9000000051',51,'2018-03-16'),
+(52,'Senthil Raj','Constable','Male','9000000052',52,'2019-04-13'),
+(53,'Vimal Kumar','Inspector','Male','9000000053',53,'2017-05-21'),
+(54,'Sathish Raj','Sub Inspector','Male','9000000054',54,'2020-06-12'),
+(55,'Kiran Kumar','DSP','Male','9000000055',55,'2016-07-08'),
+(56,'Bharath Kumar','Constable','Male','9000000056',56,'2019-08-09'),
+(57,'Karthikeyan','Inspector','Male','9000000057',57,'2015-09-24'),
+(58,'Rajkumar','Sub Inspector','Male','9000000058',58,'2021-10-15'),
+(59,'Vasanth Kumar','DSP','Male','9000000059',59,'2018-11-05'),
+(60,'Keerthana','Constable','Female','9000000060',60,'2020-12-26'),
+
+(61,'Sudharsan','Inspector','Male','9000000061',61,'2017-01-11'),
+(62,'Anand Raj','Sub Inspector','Male','9000000062',62,'2019-02-22'),
+(63,'Ragul Kumar','DSP','Male','9000000063',63,'2016-03-17'),
+(64,'Sanjay Kumar','Constable','Male','9000000064',64,'2021-04-09'),
+(65,'Dinesh Raj','Inspector','Male','9000000065',65,'2015-05-14'),
+(66,'Mohan Kumar','Sub Inspector','Male','9000000066',66,'2018-06-30'),
+(67,'Vijay Raj','DSP','Male','9000000067',67,'2017-07-13'),
+(68,'Ranjith Kumar','Constable','Male','9000000068',68,'2022-08-21'),
+(69,'Pradeep Kumar','Inspector','Male','9000000069',69,'2019-09-18'),
+(70,'Kamal Raj','Sub Inspector','Male','9000000070',70,'2020-10-25'),
+
+(71,'Hariharan','DSP','Male','9000000071',71,'2018-11-16'),
+(72,'Sivakarthik','Constable','Male','9000000072',72,'2019-12-11'),
+(73,'Nithish Kumar','Inspector','Male','9000000073',73,'2017-01-19'),
+(74,'Ashwin Kumar','Sub Inspector','Male','9000000074',74,'2020-02-08'),
+(75,'Manikandan','DSP','Male','9000000075',75,'2016-03-28'),
+(76,'Yogesh Kumar','Constable','Male','9000000076',76,'2019-04-24'),
+(77,'Pranav Kumar','Inspector','Male','9000000077',77,'2015-05-15'),
+(78,'Kavin Raj','Sub Inspector','Male','9000000078',78,'2021-06-27'),
+(79,'Arun Prasad','DSP','Male','9000000079',79,'2018-07-20'),
+(80,'Naveen Raj','Constable','Male','9000000080',80,'2020-08-29'),
+(81,'Kishore Raj','Inspector','Male','9000000081',81,'2017-09-11'),
+(82,'Ajith Raj','Sub Inspector','Male','9000000082',82,'2019-10-13'),
+(83,'Bharani Kumar','DSP','Male','9000000083',83,'2016-11-15'),
+(84,'Magesh Kumar','Constable','Male','9000000084',84,'2021-12-18'),
+(85,'Vinoth Raj','Inspector','Male','9000000085',85,'2015-01-21'),
+(86,'Gokul Kumar','Sub Inspector','Male','9000000086',86,'2018-02-19'),
+(87,'Saran Raj','DSP','Male','9000000087',87,'2017-03-26'),
+(88,'Naren Kumar','Constable','Male','9000000088',88,'2022-04-29'),
+(89,'Harish Kumar','Inspector','Male','9000000089',89,'2019-05-14'),
+(90,'Pavithra','Sub Inspector','Female','9000000090',90,'2020-06-17'),
+
+(91,'Rohit Kumar','DSP','Male','9000000091',91,'2018-07-10'),
+(92,'Sathyan','Constable','Male','9000000092',92,'2019-08-15'),
+(93,'Naveen Prakash','Inspector','Male','9000000093',93,'2017-09-19'),
+(94,'Dharshan Kumar','Sub Inspector','Male','9000000094',94,'2020-10-20'),
+(95,'Karthi Raj','DSP','Male','9000000095',95,'2016-11-22'),
+(96,'Siva Prakash','Constable','Male','9000000096',96,'2019-12-30'),
+(97,'Vishal Kumar','Inspector','Male','9000000097',97,'2015-01-09'),
+(98,'Ramesh Raj','Sub Inspector','Male','9000000098',98,'2021-02-13'),
+(99,'Santhosh Kumar','DSP','Male','9000000099',99,'2018-03-15'),
+(100,'Keerthi','Constable','Female','9000000100',100,'2020-04-18'),
+
+(101,'Abinesh Kumar','Inspector','Male','9000000101',101,'2017-05-20'),
+(102,'Prithvi Raj','Sub Inspector','Male','9000000102',102,'2019-06-11'),
+(103,'Mithun Kumar','DSP','Male','9000000103',103,'2016-07-25'),
+(104,'Nandakumar','Constable','Male','9000000104',104,'2021-08-16'),
+(105,'Charan Raj','Inspector','Male','9000000105',105,'2015-09-12'),
+(106,'Ragul Raj','Sub Inspector','Male','9000000106',106,'2018-10-22'),
+(107,'Jagan Kumar','DSP','Male','9000000107',107,'2017-11-14'),
+(108,'Vetrivel','Constable','Male','9000000108',108,'2022-12-18'),
+(109,'Prem Kumar','Inspector','Male','9000000109',109,'2019-01-27'),
+(110,'Sangeetha','Sub Inspector','Female','9000000110',110,'2020-02-08'),
+
+(111,'Sundar Raj','DSP','Male','9000000111',111,'2018-03-19'),
+(112,'Mithran Kumar','Constable','Male','9000000112',112,'2019-04-14'),
+(113,'Aravind Kumar','Inspector','Male','9000000113',113,'2017-05-29'),
+(114,'Sridhar Kumar','Sub Inspector','Male','9000000114',114,'2020-06-24'),
+(115,'Nithin Raj','DSP','Male','9000000115',115,'2016-07-18'),
+(116,'Prakash Raj','Constable','Male','9000000116',116,'2019-08-09'),
+(117,'Rithik Kumar','Inspector','Male','9000000117',117,'2015-09-28'),
+(118,'Kamal Kumar','Sub Inspector','Male','9000000118',118,'2021-10-13'),
+(119,'Hariharan Raj','DSP','Male','9000000119',119,'2018-11-30'),
+(120,'Nivetha','Constable','Female','9000000120',120,'2020-12-15'),
+
+(121,'Arjun Kumar','Inspector','Male','9000000121',121,'2017-01-17'),
+(122,'Kavin Kumar','Sub Inspector','Male','9000000122',122,'2019-02-21'),
+(123,'Pranesh Kumar','DSP','Male','9000000123',123,'2016-03-16'),
+(124,'Surya Raj','Constable','Male','9000000124',124,'2021-04-18'),
+(125,'Dharun Kumar','Inspector','Male','9000000125',125,'2015-05-29'),
+(126,'Sarvesh Kumar','Sub Inspector','Male','9000000126',126,'2018-06-23'),
+(127,'Vikram Kumar','DSP','Male','9000000127',127,'2017-07-14'),
+(128,'Ashok Kumar','Constable','Male','9000000128',128,'2022-08-19'),
+(129,'Sanjith Kumar','Inspector','Male','9000000129',129,'2019-09-27'),
+(130,'Lavanya','Sub Inspector','Female','9000000130',130,'2020-10-11'),
+(131,'Raghul Kumar','DSP','Male','9000000131',131,'2018-11-15'),
+(132,'Vimal Raj','Constable','Male','9000000132',132,'2019-12-21'),
+(133,'Hari Krishna','Inspector','Male','9000000133',133,'2017-01-18'),
+(134,'Madhan Raj','Sub Inspector','Male','9000000134',134,'2020-02-17'),
+(135,'Praveen Raj','DSP','Male','9000000135',135,'2016-03-22'),
+(136,'Gautham Kumar','Constable','Male','9000000136',136,'2019-04-10'),
+(137,'Vasanth Raj','Inspector','Male','9000000137',137,'2015-05-26'),
+(138,'Kishore Raj','Sub Inspector','Male','9000000138',138,'2021-06-30'),
+(139,'Abdul Rahman','DSP','Male','9000000139',139,'2018-07-19'),
+(140,'Sanjana','Constable','Female','9000000140',140,'2020-08-28'),
+
+(141,'Rajkiran','Inspector','Male','9000000141',141,'2017-09-20'),
+(142,'Naren Raj','Sub Inspector','Male','9000000142',142,'2019-10-16'),
+(143,'Sathyaraj','DSP','Male','9000000143',143,'2016-11-25'),
+(144,'Bala Kumar','Constable','Male','9000000144',144,'2021-12-12'),
+(145,'Hari Raj','Inspector','Male','9000000145',145,'2015-01-17'),
+(146,'Dinesh Raj','Sub Inspector','Male','9000000146',146,'2018-02-27'),
+(147,'Ranjith Kumar','DSP','Male','9000000147',147,'2017-03-11'),
+(148,'Mithilesh','Constable','Male','9000000148',148,'2022-04-20'),
+(149,'Aravind Raj','Inspector','Male','9000000149',149,'2019-05-15'),
+(150,'Nivetha Raj','Sub Inspector','Female','9000000150',150,'2020-06-18'),
+
+(151,'Charan Kumar','DSP','Male','9000000151',151,'2018-07-22'),
+(152,'Ashwin Raj','Constable','Male','9000000152',152,'2019-08-30'),
+(153,'Pranav Raj','Inspector','Male','9000000153',153,'2017-09-24'),
+(154,'Sarvesh Raj','Sub Inspector','Male','9000000154',154,'2020-10-12'),
+(155,'Yogesh Kumar','DSP','Male','9000000155',155,'2016-11-16'),
+(156,'Manikandan','Constable','Male','9000000156',156,'2019-12-29'),
+(157,'Harikrishnan','Inspector','Male','9000000157',157,'2015-01-21'),
+(158,'Rithvik Kumar','Sub Inspector','Male','9000000158',158,'2021-02-09'),
+(159,'Sanjay Raj','DSP','Male','9000000159',159,'2018-03-18'),
+(160,'Keerthika','Constable','Female','9000000160',160,'2020-04-11'),
+
+(161,'Mohan Kumar','Inspector','Male','9000000161',161,'2017-05-14'),
+(162,'Dharshan Raj','Sub Inspector','Male','9000000162',162,'2019-06-20'),
+(163,'Premkumar','DSP','Male','9000000163',163,'2016-07-17'),
+(164,'Suresh Kumar','Constable','Male','9000000164',164,'2021-08-23'),
+(165,'Rajasekar','Inspector','Male','9000000165',165,'2015-09-26'),
+(166,'Nandakumar','Sub Inspector','Male','9000000166',166,'2018-10-19'),
+(167,'Bharath Raj','DSP','Male','9000000167',167,'2017-11-13'),
+(168,'Vijayakanth','Constable','Male','9000000168',168,'2022-12-24'),
+(169,'Kamesh Kumar','Inspector','Male','9000000169',169,'2019-01-29'),
+(170,'Priyanka','Sub Inspector','Female','9000000170',170,'2020-02-18'),
+
+(171,'Sudharsan Raj','DSP','Male','9000000171',171,'2018-03-27'),
+(172,'Anbu Kumar','Constable','Male','9000000172',172,'2019-04-21'),
+(173,'Pradeep Raj','Inspector','Male','9000000173',173,'2017-05-15'),
+(174,'Mithun Raj','Sub Inspector','Male','9000000174',174,'2020-06-26'),
+(175,'Ashok Raj','DSP','Male','9000000175',175,'2016-07-12'),
+(176,'Sridhar Raj','Constable','Male','9000000176',176,'2019-08-14'),
+(177,'Rohit Raj','Inspector','Male','9000000177',177,'2015-09-30'),
+(178,'Saran Kumar','Sub Inspector','Male','9000000178',178,'2021-10-17'),
+(179,'Kavin Raj','DSP','Male','9000000179',179,'2018-11-09'),
+(180,'Divya','Constable','Female','9000000180',180,'2020-12-22'),
+
+(181,'Arjun Raj','Inspector','Male','9000000181',181,'2017-01-19'),
+(182,'Pranesh Raj','Sub Inspector','Male','9000000182',182,'2019-02-15'),
+(183,'Vignesh Kumar','DSP','Male','9000000183',183,'2016-03-11'),
+(184,'Karthi Kumar','Constable','Male','9000000184',184,'2021-04-23'),
+(185,'Sanjith Raj','Inspector','Male','9000000185',185,'2015-05-18'),
+(186,'Madhan Kumar','Sub Inspector','Male','9000000186',186,'2018-06-28'),
+(187,'Hari Prakash','DSP','Male','9000000187',187,'2017-07-21'),
+(188,'Bala Raj','Constable','Male','9000000188',188,'2022-08-30'),
+(189,'Rakesh Kumar','Inspector','Male','9000000189',189,'2019-09-17'),
+(190,'Nivetha Priya','Sub Inspector','Female','9000000190',190,'2020-10-13'),
+
+(191,'Suresh Raj','DSP','Male','9000000191',191,'2018-11-11'),
+(192,'Vimal Kumar','Constable','Male','9000000192',192,'2019-12-29'),
+(193,'Dharun Raj','Inspector','Male','9000000193',193,'2017-01-08'),
+(194,'Kishore Kumar','Sub Inspector','Male','9000000194',194,'2020-02-16'),
+(195,'Ajay Raj','DSP','Male','9000000195',195,'2016-03-24'),
+(196,'Gokul Raj','Constable','Male','9000000196',196,'2019-04-19'),
+(197,'Sarvesh Kumar','Inspector','Male','9000000197',197,'2015-05-27'),
+(198,'Naren Raj','Sub Inspector','Male','9000000198',198,'2021-06-25'),
+(199,'Ashwin Kumar','DSP','Male','9000000199',199,'2018-07-15'),
+(200,'Pavithra Devi','Constable','Female','9000000200',200,'2020-08-20'),
+
+(201,'Harish Raj','Inspector','Male','9000000201',201,'2017-09-09'),
+(202,'Vasanth Kumar','Sub Inspector','Male','9000000202',202,'2019-10-14'),
+(203,'Rajesh Raj','DSP','Male','9000000203',203,'2016-11-22'),
+(204,'Mithran Raj','Constable','Male','9000000204',204,'2021-12-18'),
+(205,'Kamal Kumar','Inspector','Male','9000000205',205,'2015-01-25'),
+(206,'Anand Raj','Sub Inspector','Male','9000000206',206,'2018-02-20'),
+(207,'Ragul Raj','DSP','Male','9000000207',207,'2017-03-27'),
+(208,'Sanjay Kumar','Constable','Male','9000000208',208,'2022-04-15'),
+(209,'Charan Raj','Inspector','Male','9000000209',209,'2019-05-13'),
+(210,'Lavanya Devi','Sub Inspector','Female','9000000210',210,'2020-06-19'),
+
+(211,'Prem Raj','DSP','Male','9000000211',211,'2018-07-18'),
+(212,'Hari Kumar','Constable','Male','9000000212',212,'2019-08-22'),
+(213,'Sridhar Kumar','Inspector','Male','9000000213',213,'2017-09-12'),
+(214,'Yogesh Raj','Sub Inspector','Male','9000000214',214,'2020-10-29'),
+(215,'Bharani Raj','DSP','Male','9000000215',215,'2016-11-30'),
+(216,'Ranjith Raj','Constable','Male','9000000216',216,'2019-12-11'),
+(217,'Magesh Raj','Inspector','Male','9000000217',217,'2015-01-17'),
+(218,'Vikram Kumar','Sub Inspector','Male','9000000218',218,'2021-02-27'),
+(219,'Abinesh Raj','DSP','Male','9000000219',219,'2018-03-14'),
+(220,'Sangeetha Devi','Constable','Female','9000000220',220,'2020-04-24'),
+
+(221,'Prithvi Kumar','Inspector','Male','9000000221',221,'2017-05-13'),
+(222,'Nandakumar Raj','Sub Inspector','Male','9000000222',222,'2019-06-17'),
+(223,'Vijay Raj','DSP','Male','9000000223',223,'2016-07-23'),
+(224,'Hariharan Kumar','Constable','Male','9000000224',224,'2021-08-16'),
+(225,'Pranav Kumar','Inspector','Male','9000000225',225,'2015-09-11'),
+(226,'Sathya Kumar','Sub Inspector','Male','9000000226',226,'2018-10-26'),
+(227,'Karthikeyan Raj','DSP','Male','9000000227',227,'2017-11-18'),
+(228,'Rohit Kumar','Constable','Male','9000000228',228,'2022-12-28'),
+(229,'Dinesh Raj','Inspector','Male','9000000229',229,'2019-01-20'),
+(230,'Priyadharshini','Sub Inspector','Female','9000000230',230,'2020-02-14'),
+
+(231,'Aravind Raj','DSP','Male','9000000231',231,'2018-03-12'),
+(232,'Mithilesh Kumar','Constable','Male','9000000232',232,'2019-04-21'),
+(233,'Kavin Kumar','Inspector','Male','9000000233',233,'2017-05-18'),
+(234,'Sanjith Raj','Sub Inspector','Male','9000000234',234,'2020-06-24'),
+(235,'Hariharan Raj','DSP','Male','9000000235',235,'2016-07-27'),
+(236,'Ashwin Raj','Constable','Male','9000000236',236,'2019-08-16'),
+(237,'Ragul Kumar','Inspector','Male','9000000237',237,'2015-09-29'),
+(238,'Pradeep Raj','Sub Inspector','Male','9000000238',238,'2021-10-20'),
+(239,'Vimal Raj','DSP','Male','9000000239',239,'2018-11-17'),
+(240,'Keerthana Devi','Constable','Female','9000000240',240,'2020-12-25'),
+
+(241,'Suresh Kumar','Inspector','Male','9000000241',241,'2017-01-10'),
+(242,'Bharath Raj','Sub Inspector','Male','9000000242',242,'2019-02-18'),
+(243,'Ajith Raj','DSP','Male','9000000243',243,'2016-03-28'),
+(244,'Gautham Kumar','Constable','Male','9000000244',244,'2021-04-12'),
+(245,'Naren Kumar','Inspector','Male','9000000245',245,'2015-05-21'),
+(246,'Kishore Raj','Sub Inspector','Male','9000000246',246,'2018-06-14'),
+(247,'Sarath Kumar','DSP','Male','9000000247',247,'2017-07-11'),
+(248,'Rithvik Raj','Constable','Male','9000000248',248,'2022-08-30'),
+(249,'Prem Kumar','Inspector','Male','9000000249',249,'2019-09-13'),
+(250,'Nivetha Devi','Sub Inspector','Female','9000000250',250,'2020-10-18'),
+
+(251,'Vasanth Raj','DSP','Male','9000000251',251,'2018-11-22'),
+(252,'Rakesh Raj','Constable','Male','9000000252',252,'2019-12-16'),
+(253,'Sridhar Raj','Inspector','Male','9000000253',253,'2017-01-24'),
+(254,'Harish Kumar','Sub Inspector','Male','9000000254',254,'2020-02-27'),
+(255,'Dharun Raj','DSP','Male','9000000255',255,'2016-03-19'),
+(256,'Magesh Kumar','Constable','Male','9000000256',256,'2019-04-23'),
+(257,'Anand Raj','Inspector','Male','9000000257',257,'2015-05-26'),
+(258,'Sathya Raj','Sub Inspector','Male','9000000258',258,'2021-06-18'),
+(259,'Ranjith Kumar','DSP','Male','9000000259',259,'2018-07-25'),
+(260,'Pavithra Devi','Constable','Female','9000000260',260,'2020-08-29'),
+
+(261,'Yogesh Kumar','Inspector','Male','9000000261',261,'2017-09-15'),
+(262,'Vikram Raj','Sub Inspector','Male','9000000262',262,'2019-10-22'),
+(263,'Sanjay Raj','DSP','Male','9000000263',263,'2016-11-18'),
+(264,'Abinesh Kumar','Constable','Male','9000000264',264,'2021-12-11'),
+(265,'Pranesh Raj','Inspector','Male','9000000265',265,'2015-01-13'),
+(266,'Rohit Raj','Sub Inspector','Male','9000000266',266,'2018-02-24'),
+(267,'Mithun Kumar','DSP','Male','9000000267',267,'2017-03-30'),
+(268,'Arjun Kumar','Constable','Male','9000000268',268,'2022-04-27'),
+(269,'Hari Prakash','Inspector','Male','9000000269',269,'2019-05-17'),
+(270,'Sangeetha Raj','Sub Inspector','Female','9000000270',270,'2020-06-28'),
+
+(271,'Karthik Kumar','DSP','Male','9000000271',271,'2018-07-20'),
+(272,'Ashok Raj','Constable','Male','9000000272',272,'2019-08-11'),
+(273,'Rajasekar','Inspector','Male','9000000273',273,'2017-09-14'),
+(274,'Vignesh Raj','Sub Inspector','Male','9000000274',274,'2020-10-16'),
+(275,'Prakash Kumar','DSP','Male','9000000275',275,'2016-11-29'),
+(276,'Madhan Raj','Constable','Male','9000000276',276,'2019-12-21'),
+(277,'Hari Kumar','Inspector','Male','9000000277',277,'2015-01-19'),
+(278,'Sarvesh Raj','Sub Inspector','Male','9000000278',278,'2021-02-15'),
+(279,'Kamal Raj','DSP','Male','9000000279',279,'2018-03-23'),
+(280,'Divya Priya','Constable','Female','9000000280',280,'2020-04-20'),
+
+(281,'Prithvi Raj','Inspector','Male','9000000281',281,'2017-05-28'),
+(282,'Ragul Raj','Sub Inspector','Male','9000000282',282,'2019-06-30'),
+(283,'Ajay Kumar','DSP','Male','9000000283',283,'2016-07-13'),
+(284,'Sridhar Kumar','Constable','Male','9000000284',284,'2021-08-19'),
+(285,'Harikrishnan','Inspector','Male','9000000285',285,'2015-09-22'),
+(286,'Nandakumar','Sub Inspector','Male','9000000286',286,'2018-10-17'),
+(287,'Bharani Kumar','DSP','Male','9000000287',287,'2017-11-16'),
+(288,'Prem Raj','Constable','Male','9000000288',288,'2022-12-13'),
+(289,'Dinesh Kumar','Inspector','Male','9000000289',289,'2019-01-25'),
+(290,'Lavanya Raj','Sub Inspector','Female','9000000290',290,'2020-02-11'),
+
+(291,'Rakesh Kumar','DSP','Male','9000000291',291,'2018-03-15'),
+(292,'Mithran Raj','Constable','Male','9000000292',292,'2019-04-26'),
+(293,'Gokul Raj','Inspector','Male','9000000293',293,'2017-05-19'),
+(294,'Kishore Kumar','Sub Inspector','Male','9000000294',294,'2020-06-27'),
+(295,'Sanjay Kumar','DSP','Male','9000000295',295,'2016-07-18'),
+(296,'Pradeep Kumar','Constable','Male','9000000296',296,'2019-08-24'),
+(297,'Hariharan Kumar','Inspector','Male','9000000297',297,'2015-09-30'),
+(298,'Ranjith Raj','Sub Inspector','Male','9000000298',298,'2021-10-12'),
+(299,'Vimal Kumar','DSP','Male','9000000299',299,'2018-11-18'),
+(300,'Keerthika Raj','Constable','Female','9000000300',300,'2020-12-31');
+select * from  officers;
+
+-- 3. Criminals Table
+CREATE TABLE Criminals (
+    criminal_id INT PRIMARY KEY,
+    criminal_name VARCHAR(100) Not Null,
+    age INT Not Null,
+    gender VARCHAR(10) Not Null ,
+    address VARCHAR(200)Not Null,
+    crime_type VARCHAR(100) Not Null,
+    arrest_date DATE Not Null
+);
+
+INSERT INTO Criminals
+(criminal_id, criminal_name, age, gender, address, crime_type, arrest_date)
+VALUES
+(1,'Ravi Kumar',32,'Male','Anna Nagar, Chennai','Theft','2023-01-15'),
+(2,'Suresh Raj',28,'Male','T Nagar, Chennai','Robbery','2023-02-10'),
+(3,'Meena Devi',26,'Female','Velachery, Chennai','Fraud','2023-03-12'),
+(4,'Arun Prasad',35,'Male','Tambaram, Chennai','Assault','2023-04-05'),
+(5,'Karthika',29,'Female','Adyar, Chennai','Cyber Crime','2023-05-18'),
+(6,'Mohan Kumar',40,'Male','Porur, Chennai','Drug Trafficking','2023-06-20'),
+(7,'Deepak Raj',31,'Male','Guindy, Chennai','Murder','2023-07-09'),
+(8,'Priya Sharma',27,'Female','Kodambakkam, Chennai','Kidnapping','2023-08-14'),
+(9,'Ganesh Kumar',38,'Male','Avadi, Chennai','Burglary','2023-09-11'),
+(10,'Anitha Devi',30,'Female','Ambattur, Chennai','Forgery','2023-10-25'),
+
+(11,'Hari Prasad',33,'Male','KK Nagar, Madurai','Theft','2023-01-19'),
+(12,'Ajith Kumar',24,'Male','Melur, Madurai','Fraud','2023-02-16'),
+(13,'Ramesh Raj',41,'Male','Thiruparankundram, Madurai','Assault','2023-03-21'),
+(14,'Lavanya',22,'Female','Anna Bus Stand, Madurai','Cyber Crime','2023-04-17'),
+(15,'Vignesh Kumar',36,'Male','Palanganatham, Madurai','Robbery','2023-05-22'),
+(16,'Saravanan',29,'Male','Tallakulam, Madurai','Drug Trafficking','2023-06-11'),
+(17,'Divya',25,'Female','Simmakkal, Madurai','Forgery','2023-07-18'),
+(18,'Balaji Kumar',39,'Male','Goripalayam, Madurai','Burglary','2023-08-09'),
+(19,'Prakash Raj',34,'Male','Arappalayam, Madurai','Murder','2023-09-23'),
+(20,'Keerthana',28,'Female','Villapuram, Madurai','Kidnapping','2023-10-30'),
+
+(21,'Naveen Kumar',30,'Male','RS Puram, Coimbatore','Theft','2023-01-12'),
+(22,'Muthu Kumar',37,'Male','Gandhipuram, Coimbatore','Robbery','2023-02-14'),
+(23,'Sathya',26,'Female','Peelamedu, Coimbatore','Cyber Crime','2023-03-09'),
+(24,'Ragul Raj',31,'Male','Singanallur, Coimbatore','Fraud','2023-04-28'),
+(25,'Vinoth Kumar',42,'Male','Saibaba Colony, Coimbatore','Drug Trafficking','2023-05-16'),
+(26,'Anbu Selvan',27,'Male','Saravanampatti, Coimbatore','Forgery','2023-06-13'),
+(27,'Pavithra',24,'Female','Ukkadam, Coimbatore','Kidnapping','2023-07-21'),
+(28,'Harish Kumar',36,'Male','Town Hall, Coimbatore','Assault','2023-08-11'),
+(29,'Madhan Raj',33,'Male','Kuniyamuthur, Coimbatore','Burglary','2023-09-07'),
+(30,'Sanjana',29,'Female','Podanur, Coimbatore','Murder','2023-10-18'),
+
+(31,'Karthik Raj',35,'Male','Srirangam, Trichy','Theft','2023-01-11'),
+(32,'Deepa',23,'Female','Thillai Nagar, Trichy','Fraud','2023-02-19'),
+(33,'Ravi Kumar',40,'Male','Woraiyur, Trichy','Assault','2023-03-22'),
+(34,'Hariharan',32,'Male','Cantonment, Trichy','Cyber Crime','2023-04-12'),
+(35,'Nivetha',27,'Female','K K Nagar, Trichy','Robbery','2023-05-20'),
+(36,'Suresh Babu',38,'Male','Samayapuram, Trichy','Drug Trafficking','2023-06-17'),
+(37,'Pradeep Kumar',34,'Male','Thuvakudi, Trichy','Burglary','2023-07-14'),
+(38,'Lavanya Devi',25,'Female','Lalgudi, Trichy','Forgery','2023-08-08'),
+(39,'Arvind Kumar',29,'Male','Manapparai, Trichy','Kidnapping','2023-09-10'),
+(40,'Keerthi',31,'Female','Musiri, Trichy','Murder','2023-10-27'),
+
+(41,'Bharath Kumar',36,'Male','Fairlands, Salem','Theft','2023-01-14'),
+(42,'Mithun Raj',28,'Male','Suramangalam, Salem','Fraud','2023-02-20'),
+(43,'Pooja',24,'Female','Hasthampatti, Salem','Cyber Crime','2023-03-16'),
+(44,'Sanjay Kumar',39,'Male','Ammapet, Salem','Robbery','2023-04-22'),
+(45,'Dinesh Raj',33,'Male','Attur, Salem','Drug Trafficking','2023-05-09'),
+(46,'Anitha',27,'Female','Mettur, Salem','Forgery','2023-06-25'),
+(47,'Rohit Kumar',41,'Male','Edappadi, Salem','Burglary','2023-07-30'),
+(48,'Harini',22,'Female','Omalur, Salem','Kidnapping','2023-08-19'),
+(49,'Vikram Raj',35,'Male','Yercaud, Salem','Assault','2023-09-05'),
+(50,'Sathish Kumar',30,'Male','Valapady, Salem','Murder','2023-10-13'),
+
+(51,'Arun Kumar',32,'Male','Erode Central, Erode','Theft','2023-01-10'),
+(52,'Priya Devi',27,'Female','Perundurai, Erode','Fraud','2023-02-15'),
+(53,'Ramesh Raj',41,'Male','Gobichettipalayam, Erode','Robbery','2023-03-12'),
+(54,'Keerthana',24,'Female','Bhavani, Erode','Cyber Crime','2023-04-08'),
+(55,'Vignesh Kumar',36,'Male','Chennimalai, Erode','Drug Trafficking','2023-05-19'),
+(56,'Saravanan',29,'Male','Anthiyur, Erode','Forgery','2023-06-11'),
+(57,'Divya',25,'Female','Kodumudi, Erode','Kidnapping','2023-07-09'),
+(58,'Balaji Kumar',39,'Male','Sathyamangalam, Erode','Burglary','2023-08-17'),
+(59,'Prakash Raj',34,'Male','Modakurichi, Erode','Murder','2023-09-23'),
+(60,'Lavanya',28,'Female','Nambiyur, Erode','Assault','2023-10-29'),
+
+(61,'Hari Kumar',33,'Male','Palayamkottai, Tirunelveli','Theft','2023-01-13'),
+(62,'Ajith Raj',24,'Male','Tenkasi, Tirunelveli','Fraud','2023-02-16'),
+(63,'Ravi Kumar',40,'Male','Ambasamudram, Tirunelveli','Assault','2023-03-18'),
+(64,'Pavithra',22,'Female','Sankarankovil, Tirunelveli','Cyber Crime','2023-04-22'),
+(65,'Karthik Raj',35,'Male','Alangulam, Tirunelveli','Robbery','2023-05-27'),
+(66,'Mohan Kumar',31,'Male','Cheranmahadevi, Tirunelveli','Drug Trafficking','2023-06-15'),
+(67,'Anitha Devi',27,'Female','Nanguneri, Tirunelveli','Forgery','2023-07-20'),
+(68,'Deepak Raj',38,'Male','Kadayanallur, Tirunelveli','Burglary','2023-08-05'),
+(69,'Ganesh Kumar',30,'Male','Shenkottai, Tirunelveli','Kidnapping','2023-09-09'),
+(70,'Sanjana',26,'Female','Veerakeralamputhur, Tirunelveli','Murder','2023-10-11'),
+
+(71,'Naveen Kumar',29,'Male','Katpadi, Vellore','Theft','2023-01-17'),
+(72,'Priya Sharma',25,'Female','Gudiyatham, Vellore','Fraud','2023-02-14'),
+(73,'Harish Kumar',37,'Male','Ranipet, Vellore','Robbery','2023-03-20'),
+(74,'Keerthi',23,'Female','Arcot, Vellore','Cyber Crime','2023-04-10'),
+(75,'Ramesh Kumar',41,'Male','Walajapet, Vellore','Drug Trafficking','2023-05-24'),
+(76,'Divakar',32,'Male','Arakkonam, Vellore','Forgery','2023-06-18'),
+(77,'Lavanya Devi',28,'Female','Ambur, Vellore','Kidnapping','2023-07-13'),
+(78,'Prakash Raj',36,'Male','Vaniyambadi, Vellore','Burglary','2023-08-28'),
+(79,'Arun Kumar',31,'Male','Pernambut, Vellore','Assault','2023-09-14'),
+(80,'Pooja',27,'Female','Melvisharam, Vellore','Murder','2023-10-21'),
+
+(81,'Suresh Kumar',34,'Male','Kumbakonam, Thanjavur','Theft','2023-01-11'),
+(82,'Deepa',24,'Female','Pattukkottai, Thanjavur','Fraud','2023-02-19'),
+(83,'Ragul Raj',39,'Male','Orathanadu, Thanjavur','Robbery','2023-03-29'),
+(84,'Nivetha',22,'Female','Ayyampettai, Thanjavur','Cyber Crime','2023-04-18'),
+(85,'Saravanan',36,'Male','Thiruvaiyaru, Thanjavur','Drug Trafficking','2023-05-16'),
+(86,'Anbu Selvan',28,'Male','Adirampattinam, Thanjavur','Forgery','2023-06-09'),
+(87,'Harini',26,'Female','Papanasam, Thanjavur','Kidnapping','2023-07-30'),
+(88,'Pradeep Kumar',38,'Male','Peravurani, Thanjavur','Burglary','2023-08-25'),
+(89,'Madhan Raj',33,'Male','Thirukattupalli, Thanjavur','Assault','2023-09-12'),
+(90,'Sangeetha',27,'Female','Vallam, Thanjavur','Murder','2023-10-08'),
+
+(91,'Karthikeyan',35,'Male','Palani, Dindigul','Theft','2023-01-21'),
+(92,'Priyadharshini',24,'Female','Oddanchatram, Dindigul','Fraud','2023-02-17'),
+(93,'Hari Prasad',42,'Male','Nilakottai, Dindigul','Robbery','2023-03-13'),
+(94,'Lavanya Raj',23,'Female','Batlagundu, Dindigul','Cyber Crime','2023-04-27'),
+(95,'Suresh Raj',39,'Male','Natham, Dindigul','Drug Trafficking','2023-05-10'),
+(96,'Ravi Chandran',31,'Male','Vedasandur, Dindigul','Forgery','2023-06-16'),
+(97,'Keerthika',28,'Female','Kodaikanal, Dindigul','Kidnapping','2023-07-18'),
+(98,'Ajith Kumar',37,'Male','Athoor, Dindigul','Burglary','2023-08-20'),
+(99,'Vijay Raj',32,'Male','Gujiliamparai, Dindigul','Assault','2023-09-26'),
+(100,'Pavithra Devi',29,'Female','Reddiarchatram, Dindigul','Murder','2023-10-31'),
+
+(101,'Arul Kumar',34,'Male','Thoothukudi Central, Thoothukudi','Theft','2023-01-12'),
+(102,'Naveen Raj',26,'Male','Kovilpatti, Thoothukudi','Fraud','2023-02-14'),
+(103,'Vinod Kumar',39,'Male','Tiruchendur, Thoothukudi','Robbery','2023-03-19'),
+(104,'Keerthana',23,'Female','Ettayapuram, Thoothukudi','Cyber Crime','2023-04-11'),
+(105,'Prakash Kumar',35,'Male','Kayalpattinam, Thoothukudi','Drug Trafficking','2023-05-16'),
+(106,'Ramesh Kumar',31,'Male','Vilathikulam, Thoothukudi','Forgery','2023-06-10'),
+(107,'Suresh Babu',28,'Male','Srivaikundam, Thoothukudi','Kidnapping','2023-07-18'),
+(108,'Saravanan',37,'Male','Ottapidaram, Thoothukudi','Burglary','2023-08-24'),
+(109,'Dinesh Kumar',32,'Male','Sathankulam, Thoothukudi','Assault','2023-09-13'),
+(110,'Balaji Kumar',29,'Male','Kulasekarapattinam, Thoothukudi','Murder','2023-10-17'),
+
+(111,'Rajesh Kumar',33,'Male','Tiruppur Central, Tiruppur','Theft','2023-01-09'),
+(112,'Madhan Kumar',24,'Male','Avinashi, Tiruppur','Fraud','2023-02-18'),
+(113,'Murugan',41,'Male','Palladam, Tiruppur','Robbery','2023-03-20'),
+(114,'Hari Kumar',30,'Male','Dharapuram, Tiruppur','Cyber Crime','2023-04-22'),
+(115,'Siva Kumar',36,'Male','Udumalpet, Tiruppur','Drug Trafficking','2023-05-29'),
+(116,'Ravi Kumar',28,'Male','Kangeyam, Tiruppur','Forgery','2023-06-15'),
+(117,'Ganesh Kumar',27,'Male','Madathukulam, Tiruppur','Kidnapping','2023-07-12'),
+(118,'Ajith Kumar',38,'Male','Pooluvapatti, Tiruppur','Burglary','2023-08-16'),
+(119,'Sarath Kumar',34,'Male','Velampalayam, Tiruppur','Assault','2023-09-10'),
+(120,'Anand Kumar',31,'Male','Mangalam, Tiruppur','Murder','2023-10-27'),
+
+(121,'Raghavan',35,'Male','Karur Central, Karur','Theft','2023-01-14'),
+(122,'Muthu Kumar',25,'Male','Kulithalai, Karur','Fraud','2023-02-12'),
+(123,'Hari Prasad',40,'Male','Krishnarayapuram, Karur','Robbery','2023-03-17'),
+(124,'Arvind Kumar',29,'Male','Aravakurichi, Karur','Cyber Crime','2023-04-13'),
+(125,'Sudhakar',37,'Male','Pugalur, Karur','Drug Trafficking','2023-05-22'),
+(126,'Anand Kumar',32,'Male','Thanthoni, Karur','Forgery','2023-06-28'),
+(127,'Jeevan Kumar',28,'Male','Paramathi, Karur','Kidnapping','2023-07-14'),
+(128,'Kumaravel',39,'Male','Vangal, Karur','Burglary','2023-08-08'),
+(129,'Prabhu Kumar',33,'Male','Mayanur, Karur','Assault','2023-09-25'),
+(130,'Suresh Raj',30,'Male','Nerur, Karur','Murder','2023-10-21'),
+
+(131,'Hariharan',34,'Male','Namakkal Central, Namakkal','Theft','2023-01-19'),
+(132,'Sathya Raj',24,'Male','Rasipuram, Namakkal','Fraud','2023-02-20'),
+(133,'Karthikeyan',42,'Male','Tiruchengode, Namakkal','Robbery','2023-03-28'),
+(134,'Ramesh Babu',31,'Male','Paramathi Velur, Namakkal','Cyber Crime','2023-04-26'),
+(135,'Raj Kumar',38,'Male','Kolli Hills, Namakkal','Drug Trafficking','2023-05-18'),
+(136,'Sathish Kumar',29,'Male','Senthamangalam, Namakkal','Forgery','2023-06-11'),
+(137,'Murugan',27,'Male','Mohanur, Namakkal','Kidnapping','2023-07-19'),
+(138,'Manoj Kumar',36,'Male','Puduchatram, Namakkal','Burglary','2023-08-17'),
+(139,'Karthik Raj',32,'Male','Kabilarmalai, Namakkal','Assault','2023-09-22'),
+(140,'Hari Kumar',28,'Male','Erumaipatti, Namakkal','Murder','2023-10-30'),
+
+(141,'Siva Kumar',35,'Male','Kanchipuram Central, Kanchipuram','Theft','2023-01-11'),
+(142,'Ravi Kumar',26,'Male','Uthiramerur, Kanchipuram','Fraud','2023-02-13'),
+(143,'Ganesh Kumar',41,'Male','Sriperumbudur, Kanchipuram','Robbery','2023-03-18'),
+(144,'Ajith Kumar',30,'Male','Tambaram East, Kanchipuram','Cyber Crime','2023-04-15'),
+(145,'Saravanan',37,'Male','Chromepet, Kanchipuram','Drug Trafficking','2023-05-24'),
+(146,'Dinesh Kumar',29,'Male','Pallavaram, Kanchipuram','Forgery','2023-06-29'),
+(147,'Balaji Kumar',27,'Male','Guduvancheri, Kanchipuram','Kidnapping','2023-07-08'),
+(148,'Prakash Raj',39,'Male','Maraimalai Nagar, Kanchipuram','Burglary','2023-08-14'),
+(149,'Raghavan',34,'Male','Chengalpattu, Kanchipuram','Assault','2023-09-27'),
+(150,'Muthu Kumar',31,'Male','Madurantakam, Kanchipuram','Murder','2023-10-16'),
+
+(151,'Arun Kumar',33,'Male','Cuddalore Central, Cuddalore','Theft','2023-01-15'),
+(152,'Vijay Kumar',27,'Male','Panruti, Cuddalore','Fraud','2023-02-11'),
+(153,'Karthik Raj',40,'Male','Neyveli, Cuddalore','Robbery','2023-03-16'),
+(154,'Senthil Kumar',31,'Male','Chidambaram, Cuddalore','Cyber Crime','2023-04-20'),
+(155,'Ajith Kumar',36,'Male','Virudhachalam, Cuddalore','Drug Trafficking','2023-05-14'),
+(156,'Praveen Raj',28,'Male','Bhuvanagiri, Cuddalore','Forgery','2023-06-17'),
+(157,'Deepak Kumar',26,'Male','Kurinjipadi, Cuddalore','Kidnapping','2023-07-13'),
+(158,'Hari Prasad',39,'Male','Parangipettai, Cuddalore','Burglary','2023-08-18'),
+(159,'Rajesh Kumar',34,'Male','Vadalur, Cuddalore','Assault','2023-09-09'),
+(160,'Sathish Kumar',30,'Male','Mangalampet, Cuddalore','Murder','2023-10-25'),
+
+(161,'Mohan Raj',35,'Male','Nagapattinam Central, Nagapattinam','Theft','2023-01-17'),
+(162,'Ravi Kumar',25,'Male','Mayiladuthurai, Nagapattinam','Fraud','2023-02-21'),
+(163,'Ganesh Kumar',42,'Male','Sirkazhi, Nagapattinam','Robbery','2023-03-10'),
+(164,'Saravanan',29,'Male','Vedaranyam, Nagapattinam','Cyber Crime','2023-04-27'),
+(165,'Vinod Kumar',37,'Male','Tharangambadi, Nagapattinam','Drug Trafficking','2023-05-19'),
+(166,'Balaji Kumar',31,'Male','Kilvelur, Nagapattinam','Forgery','2023-06-15'),
+(167,'Prakash Raj',28,'Male','Manalmedu, Nagapattinam','Kidnapping','2023-07-11'),
+(168,'Raghavan',38,'Male','Kollidam, Nagapattinam','Burglary','2023-08-23'),
+(169,'Muthu Kumar',33,'Male','Porayar, Nagapattinam','Assault','2023-09-14'),
+(170,'Arvind Kumar',30,'Male','Thirukadaiyur, Nagapattinam','Murder','2023-10-29'),
+
+(171,'Sudhakar',34,'Male','Dharmapuri Central, Dharmapuri','Theft','2023-01-12'),
+(172,'Anand Kumar',24,'Male','Palacode, Dharmapuri','Fraud','2023-02-18'),
+(173,'Jeevan Kumar',41,'Male','Harur, Dharmapuri','Robbery','2023-03-24'),
+(174,'Kumaravel',30,'Male','Pennagaram, Dharmapuri','Cyber Crime','2023-04-11'),
+(175,'Prabhu Kumar',36,'Male','Pappireddipatti, Dharmapuri','Drug Trafficking','2023-05-26'),
+(176,'Suresh Raj',29,'Male','Karimangalam, Dharmapuri','Forgery','2023-06-13'),
+(177,'Hariharan',27,'Male','Nallampalli, Dharmapuri','Kidnapping','2023-07-22'),
+(178,'Sathya Raj',39,'Male','Kadathur, Dharmapuri','Burglary','2023-08-20'),
+(179,'Karthikeyan',35,'Male','Bommidi, Dharmapuri','Assault','2023-09-08'),
+(180,'Ramesh Babu',31,'Male','Morappur, Dharmapuri','Murder','2023-10-12'),
+
+(181,'Raj Kumar',33,'Male','Krishnagiri Central, Krishnagiri','Theft','2023-01-20'),
+(182,'Sathish Kumar',26,'Male','Hosur, Krishnagiri','Fraud','2023-02-16'),
+(183,'Murugan',40,'Male','Denkanikottai, Krishnagiri','Robbery','2023-03-18'),
+(184,'Manoj Kumar',30,'Male','Uthangarai, Krishnagiri','Cyber Crime','2023-04-14'),
+(185,'Karthik Raj',37,'Male','Bargur, Krishnagiri','Drug Trafficking','2023-05-28'),
+(186,'Hari Kumar',28,'Male','Mathur, Krishnagiri','Forgery','2023-06-10'),
+(187,'Siva Kumar',25,'Male','Kaveripattinam, Krishnagiri','Kidnapping','2023-07-09'),
+(188,'Ravi Kumar',38,'Male','Shoolagiri, Krishnagiri','Burglary','2023-08-30'),
+(189,'Ganesh Kumar',34,'Male','Kelamangalam, Krishnagiri','Assault','2023-09-17'),
+(190,'Ajith Kumar',29,'Male','Pochampalli, Krishnagiri','Murder','2023-10-24'),
+
+(191,'Saravanan',35,'Male','Villupuram Central, Villupuram','Theft','2023-01-13'),
+(192,'Dinesh Kumar',24,'Male','Tindivanam, Villupuram','Fraud','2023-02-27'),
+(193,'Balaji Kumar',42,'Male','Gingee, Villupuram','Robbery','2023-03-29'),
+(194,'Prakash Raj',31,'Male','Kallakurichi, Villupuram','Cyber Crime','2023-04-18'),
+(195,'Raghavan',36,'Male','Ulundurpet, Villupuram','Drug Trafficking','2023-05-22'),
+(196,'Muthu Kumar',28,'Male','Vanur, Villupuram','Forgery','2023-06-14'),
+(197,'Arvind Kumar',27,'Male','Marakkanam, Villupuram','Kidnapping','2023-07-26'),
+(198,'Sudhakar',39,'Male','Sankarapuram, Villupuram','Burglary','2023-08-19'),
+(199,'Anand Kumar',33,'Male','Thiruvennainallur, Villupuram','Assault','2023-09-15'),
+(200,'Jeevan Kumar',30,'Male','Vikravandi, Villupuram','Murder','2023-10-27'),
+
+(201, 'Ragul S', 31, 'Male', 'Chennai', 'Theft', '2023-12-01'),
+(202, 'Meenakshi R', 27, 'Female', 'Coimbatore', 'Fraud', '2023-12-02'),
+(203, 'Prabhu K', 39, 'Male', 'Madurai', 'Robbery', '2023-12-03'),
+(204, 'Anand P', 35, 'Male', 'Salem', 'Assault', '2023-12-04'),
+(205, 'Kavya S', 24, 'Female', 'Trichy', 'Cyber Crime', '2023-12-05'),
+(206, 'Murali T', 42, 'Male', 'Erode', 'Smuggling', '2023-12-06'),
+(207, 'Dharani M', 30, 'Female', 'Vellore', 'Forgery', '2023-12-07'),
+(208, 'Sathya Raj', 37, 'Male', 'Tirunelveli', 'Burglary', '2023-12-08'),
+(209, 'Harish Kumar', 29, 'Male', 'Thoothukudi', 'Drug Trafficking', '2023-12-09'),
+(210, 'Janani R', 26, 'Female', 'Chennai', 'Fraud', '2023-12-10'),
+
+(211, 'Lokesh P', 33, 'Male', 'Coimbatore', 'Theft', '2023-12-11'),
+(212, 'Revathi S', 28, 'Female', 'Madurai', 'Cyber Crime', '2023-12-12'),
+(213, 'Vijay Kumar', 45, 'Male', 'Salem', 'Murder', '2023-12-13'),
+(214, 'Praveen R', 34, 'Male', 'Trichy', 'Forgery', '2023-12-14'),
+(215, 'Divya Lakshmi', 25, 'Female', 'Erode', 'Robbery', '2023-12-15'),
+(216, 'Senthil P', 41, 'Male', 'Vellore', 'Smuggling', '2023-12-16'),
+(217, 'Nivetha K', 29, 'Female', 'Tirunelveli', 'Fraud', '2023-12-17'),
+(218, 'Suresh R', 36, 'Male', 'Thoothukudi', 'Burglary', '2023-12-18'),
+(219, 'Balamurugan', 38, 'Male', 'Chennai', 'Assault', '2023-12-19'),
+(220, 'Keerthana S', 23, 'Female', 'Coimbatore', 'Cyber Crime', '2023-12-20'),
+
+(221, 'Ranjith Kumar', 32, 'Male', 'Madurai', 'Theft', '2023-12-21'),
+(222, 'Monisha P', 27, 'Female', 'Salem', 'Forgery', '2023-12-22'),
+(223, 'Arun Prasad', 40, 'Male', 'Trichy', 'Drug Trafficking', '2023-12-23'),
+(224, 'Sharmila R', 31, 'Female', 'Erode', 'Fraud', '2023-12-24'),
+(225, 'Gopinath S', 44, 'Male', 'Vellore', 'Murder', '2023-12-25'),
+(226, 'Pooja K', 26, 'Female', 'Tirunelveli', 'Robbery', '2023-12-26'),
+(227, 'Sarath Babu', 35, 'Male', 'Thoothukudi', 'Burglary', '2023-12-27'),
+(228, 'Yogesh R', 30, 'Male', 'Chennai', 'Cyber Crime', '2023-12-28'),
+(229, 'Kirthika M', 28, 'Female', 'Coimbatore', 'Forgery', '2023-12-29'),
+(230, 'Rajkumar P', 43, 'Male', 'Madurai', 'Smuggling', '2023-12-30'),
+
+(231, 'Aishwarya S', 24, 'Female', 'Salem', 'Fraud', '2024-01-01'),
+(232, 'Madhan Kumar', 37, 'Male', 'Trichy', 'Theft', '2024-01-02'),
+(233, 'Hemalatha R', 29, 'Female', 'Erode', 'Cyber Crime', '2024-01-03'),
+(234, 'Ravichandran', 46, 'Male', 'Vellore', 'Murder', '2024-01-04'),
+(235, 'Sathish P', 33, 'Male', 'Tirunelveli', 'Assault', '2024-01-05'),
+(236, 'Anupriya K', 27, 'Female', 'Thoothukudi', 'Forgery', '2024-01-06'),
+(237, 'Dinesh R', 39, 'Male', 'Chennai', 'Drug Trafficking', '2024-01-07'),
+(238, 'Vaishnavi S', 25, 'Female', 'Coimbatore', 'Fraud', '2024-01-08'),
+(239, 'Muthukumar', 41, 'Male', 'Madurai', 'Robbery', '2024-01-09'),
+(240, 'Sangeetha P', 30, 'Female', 'Salem', 'Cyber Crime', '2024-01-10'),
+
+(241, 'Kannan R', 34, 'Male', 'Trichy', 'Burglary', '2024-01-11'),
+(242, 'Preethi K', 26, 'Female', 'Erode', 'Forgery', '2024-01-12'),
+(243, 'Velmurugan S', 42, 'Male', 'Vellore', 'Smuggling', '2024-01-13'),
+(244, 'Ritika M', 28, 'Female', 'Tirunelveli', 'Fraud', '2024-01-14'),
+(245, 'Ashok Kumar', 36, 'Male', 'Thoothukudi', 'Theft', '2024-01-15'),
+(246, 'Swetha R', 23, 'Female', 'Chennai', 'Cyber Crime', '2024-01-16'),
+(247, 'Nagaraj P', 45, 'Male', 'Coimbatore', 'Murder', '2024-01-17'),
+(248, 'Lavanya S', 31, 'Female', 'Madurai', 'Forgery', '2024-01-18'),
+(249, 'Ramesh Kumar', 38, 'Male', 'Salem', 'Assault', '2024-01-19'),
+(250, 'Deepika P', 27, 'Female', 'Trichy', 'Fraud', '2024-01-20'),
+
+(251, 'Arun Kumar', 32, 'Male', 'Chennai', 'Theft', '2024-01-12'),
+(252, 'Vignesh R', 29, 'Male', 'Coimbatore', 'Robbery', '2024-01-15'),
+(253, 'Karthik S', 41, 'Male', 'Madurai', 'Fraud', '2024-01-17'),
+(254, 'Priya N', 27, 'Female', 'Salem', 'Cyber Crime', '2024-01-18'),
+(255, 'Suresh Babu', 36, 'Male', 'Trichy', 'Assault', '2024-01-19'),
+(256, 'Dinesh Kumar', 30, 'Male', 'Erode', 'Drug Trafficking', '2024-01-20'),
+(257, 'Ravi Chandran', 45, 'Male', 'Vellore', 'Murder', '2024-01-21'),
+(258, 'Meena K', 34, 'Female', 'Tirunelveli', 'Forgery', '2024-01-22'),
+(259, 'Santhosh M', 28, 'Male', 'Thoothukudi', 'Kidnapping', '2024-01-23'),
+(260, 'Ajith P', 39, 'Male', 'Chennai', 'Burglary', '2024-01-24'),
+
+(261, 'Lakshmi Devi', 31, 'Female', 'Coimbatore', 'Fraud', '2024-01-25'),
+(262, 'Manikandan R', 42, 'Male', 'Madurai', 'Smuggling', '2024-01-26'),
+(263, 'Gokul Raj', 24, 'Male', 'Salem', 'Cyber Crime', '2024-01-27'),
+(264, 'Ramesh K', 37, 'Male', 'Trichy', 'Theft', '2024-01-28'),
+(265, 'Anitha S', 29, 'Female', 'Erode', 'Robbery', '2024-01-29'),
+(266, 'Balaji M', 33, 'Male', 'Vellore', 'Assault', '2024-01-30'),
+(267, 'Prakash T', 40, 'Male', 'Tirunelveli', 'Fraud', '2024-02-01'),
+(268, 'Keerthana P', 26, 'Female', 'Thoothukudi', 'Cyber Crime', '2024-02-02'),
+(269, 'Naveen Kumar', 35, 'Male', 'Chennai', 'Drug Trafficking', '2024-02-03'),
+(270, 'Hariharan S', 38, 'Male', 'Coimbatore', 'Burglary', '2024-02-04'),
+
+(271, 'Yamini R', 30, 'Female', 'Madurai', 'Forgery', '2024-02-05'),
+(272, 'Sathish Kumar', 44, 'Male', 'Salem', 'Murder', '2024-02-06'),
+(273, 'Mohanraj P', 28, 'Male', 'Trichy', 'Theft', '2024-02-07'),
+(274, 'Revathi K', 32, 'Female', 'Erode', 'Fraud', '2024-02-08'),
+(275, 'Selvam R', 41, 'Male', 'Vellore', 'Smuggling', '2024-02-09'),
+(276, 'Deepak S', 27, 'Male', 'Tirunelveli', 'Cyber Crime', '2024-02-10'),
+(277, 'Kavitha M', 36, 'Female', 'Thoothukudi', 'Robbery', '2024-02-11'),
+(278, 'Vasanth K', 34, 'Male', 'Chennai', 'Assault', '2024-02-12'),
+(279, 'Saravanan P', 43, 'Male', 'Coimbatore', 'Drug Trafficking', '2024-02-13'),
+(280, 'Divya R', 25, 'Female', 'Madurai', 'Forgery', '2024-02-14'),
+
+(281, 'Rajesh Kumar', 39, 'Male', 'Salem', 'Burglary', '2024-02-15'),
+(282, 'Vinoth S', 31, 'Male', 'Trichy', 'Theft', '2024-02-16'),
+(283, 'Aarthi P', 28, 'Female', 'Erode', 'Cyber Crime', '2024-02-17'),
+(284, 'Murugan K', 46, 'Male', 'Vellore', 'Murder', '2024-02-18'),
+(285, 'Kishore R', 29, 'Male', 'Tirunelveli', 'Fraud', '2024-02-19'),
+(286, 'Nalini S', 33, 'Female', 'Thoothukudi', 'Robbery', '2024-02-20'),
+(287, 'Senthil Kumar', 40, 'Male', 'Chennai', 'Assault', '2024-02-21'),
+(288, 'Pavithra M', 24, 'Female', 'Coimbatore', 'Forgery', '2024-02-22'),
+(289, 'Ganesh R', 37, 'Male', 'Madurai', 'Drug Trafficking', '2024-02-23'),
+(290, 'Aravind P', 30, 'Male', 'Salem', 'Burglary', '2024-02-24'),
+
+(291, 'Shalini K', 27, 'Female', 'Trichy', 'Cyber Crime', '2024-02-25'),
+(292, 'Muthuvel S', 42, 'Male', 'Erode', 'Smuggling', '2024-02-26'),
+(293, 'Vijay Anand', 35, 'Male', 'Vellore', 'Theft', '2024-02-27'),
+(294, 'Rekha P', 31, 'Female', 'Tirunelveli', 'Fraud', '2024-02-28'),
+(295, 'Siva Kumar', 38, 'Male', 'Thoothukudi', 'Robbery', '2024-02-29'),
+(296, 'Harini R', 26, 'Female', 'Chennai', 'Forgery', '2024-03-01'),
+(297, 'Tamilselvan', 44, 'Male', 'Coimbatore', 'Murder', '2024-03-02'),
+(298, 'Karthika S', 29, 'Female', 'Madurai', 'Cyber Crime', '2024-03-03'),
+(299, 'Bharath Kumar', 34, 'Male', 'Salem', 'Assault', '2024-03-04'),
+(300, 'Nandhini P', 28, 'Female', 'Trichy', 'Fraud', '2024-03-05');
+
+select * from Criminals;
+
+-- 4. Courts Table
+CREATE TABLE Courts (
+    court_id INT PRIMARY KEY,
+    court_name VARCHAR(100) NOT NULL UNIQUE,
+    judge_name VARCHAR(100) NOT NULL,
+    location VARCHAR(100) NOT NULL,
+    case_count INT
+);
+
+INSERT INTO Courts
+(court_id, court_name, judge_name, location, case_count)
+VALUES
+(1,'Chennai District Court','Justice Ramesh Kumar','Chennai',245),
+(2,'Madurai District Court','Justice Suresh Babu','Madurai',198),
+(3,'Coimbatore District Court','Justice Arun Prakash','Coimbatore',310),
+(4,'Trichy District Court','Justice Vijay Kumar','Trichy',175),
+(5,'Salem District Court','Justice Karthik Raj','Salem',220),
+(6,'Tirunelveli District Court','Justice Manoj Kumar','Tirunelveli',205),
+(7,'Thoothukudi District Court','Justice Ajith Kumar','Thoothukudi',187),
+(8,'Erode District Court','Justice Praveen Raj','Erode',199),
+(9,'Vellore District Court','Justice Deepa Sharma','Vellore',260),
+(10,'Kanchipuram District Court','Justice Senthil Kumar','Kanchipuram',143),
+
+(11,'Cuddalore District Court','Justice Rajesh Kumar','Cuddalore',154),
+(12,'Karur District Court','Justice Hari Prasad','Karur',132),
+(13,'Namakkal District Court','Justice Sathish Kumar','Namakkal',188),
+(14,'Dharmapuri District Court','Justice Mohan Raj','Dharmapuri',111),
+(15,'Krishnagiri District Court','Justice Ravi Kumar','Krishnagiri',172),
+(16,'Villupuram District Court','Justice Naveen Raj','Villupuram',225),
+(17,'Nagapattinam District Court','Justice Saravanan','Nagapattinam',137),
+(18,'Pudukkottai District Court','Justice Dinesh Kumar','Pudukkottai',120),
+(19,'Perambalur District Court','Justice Balaji Kumar','Perambalur',95),
+(20,'Ariyalur District Court','Justice Vinod Kumar','Ariyalur',102),
+
+(21,'Virudhunagar District Court','Justice Raghavan','Virudhunagar',166),
+(22,'Tenkasi District Court','Justice Muthu Kumar','Tenkasi',145),
+(23,'Kallakurichi District Court','Justice Arvind Kumar','Kallakurichi',109),
+(24,'Mayiladuthurai District Court','Justice Kishore Kumar','Mayiladuthurai',121),
+(25,'Nilgiris District Court','Justice Hari Kumar','Nilgiris',88),
+(26,'Sivagangai District Court','Justice Siva Kumar','Sivagangai',117),
+(27,'Ramanathapuram District Court','Justice Murugan','Ramanathapuram',142),
+(28,'Tiruppur District Court','Justice Ganesh Kumar','Tiruppur',201),
+(29,'Dindigul District Court','Justice Anand Kumar','Dindigul',174),
+(30,'Thanjavur District Court','Justice Prakash Raj','Thanjavur',216),
+
+(31,'Chengalpattu District Court','Justice Arun Kumar','Chengalpattu',193),
+(32,'Tiruvallur District Court','Justice Vimal Kumar','Tiruvallur',165),
+(33,'Ranipet District Court','Justice Bharath Kumar','Ranipet',119),
+(34,'Tirupathur District Court','Justice Rajkumar','Tirupathur',107),
+(35,'Kanyakumari District Court','Justice Vasanth Kumar','Kanyakumari',230),
+(36,'Thoeni District Court','Justice Sudharsan','Thoeni',126),
+(37,'Sivakasi District Court','Justice Anand Raj','Sivakasi',152),
+(38,'Rajapalayam District Court','Justice Ragul Kumar','Rajapalayam',141),
+(39,'Hosur District Court','Justice Sanjay Kumar','Hosur',212),
+(40,'Ooty District Court','Justice Dinesh Raj','Ooty',98),
+
+(41,'Coonoor District Court','Justice Mohan Kumar','Coonoor',86),
+(42,'Karaikudi District Court','Justice Vijay Raj','Karaikudi',113),
+(43,'Rameswaram District Court','Justice Kamal Raj','Rameswaram',75),
+(44,'Paramakudi District Court','Justice Hariharan','Paramakudi',128),
+(45,'Courtallam District Court','Justice Ashwin Kumar','Courtallam',67),
+(46,'Sengottai District Court','Justice Manikandan','Sengottai',94),
+(47,'Kadayanallur District Court','Justice Yogesh Kumar','Kadayanallur',84),
+(48,'Puliangudi District Court','Justice Pranav Kumar','Puliangudi',91),
+(49,'Tirukoilur District Court','Justice Arun Prasad','Tirukoilur',116),
+(50,'Chidambaram District Court','Justice Naveen Raj','Chidambaram',158),
+
+(51,'Panruti District Court','Justice Kishore Raj','Panruti',123),
+(52,'Neyveli District Court','Justice Ajith Raj','Neyveli',144),
+(53,'Mayiladuthurai East Court','Justice Bharani Kumar','Mayiladuthurai',104),
+(54,'Kuthalam District Court','Justice Magesh Kumar','Kuthalam',82),
+(55,'Poraiyar District Court','Justice Vinoth Raj','Poraiyar',69),
+(56,'Poompuhar District Court','Justice Gokul Kumar','Poompuhar',61),
+(57,'Vaitheeswarankoil Court','Justice Saran Raj','Vaitheeswarankoil',72),
+(58,'Avadi District Court','Justice Naren Kumar','Avadi',176),
+(59,'Tambaram District Court','Justice Harish Kumar','Tambaram',184),
+(60,'Velachery District Court','Justice Rohit Kumar','Velachery',194),
+
+(61,'Porur District Court','Justice Sathyan','Porur',155),
+(62,'Guindy District Court','Justice Naveen Prakash','Guindy',201),
+(63,'Adyar District Court','Justice Dharshan Kumar','Adyar',173),
+(64,'Kodambakkam District Court','Justice Karthi Raj','Kodambakkam',162),
+(65,'Anna Nagar District Court','Justice Siva Prakash','Anna Nagar',179),
+(66,'Tambaram East Court','Justice Vishal Kumar','Tambaram',151),
+(67,'Chromepet District Court','Justice Ramesh Raj','Chromepet',133),
+(68,'Pallavaram District Court','Justice Santhosh Kumar','Pallavaram',149),
+(69,'Guduvancheri District Court','Justice Abinesh Kumar','Guduvancheri',97),
+(70,'Maraimalai Nagar Court','Justice Prithvi Raj','Maraimalai Nagar',89),
+
+(71,'Chengalpattu East Court','Justice Mithun Kumar','Chengalpattu',140),
+(72,'Madurantakam District Court','Justice Nandakumar','Madurantakam',112),
+(73,'Kovilpatti District Court','Justice Charan Raj','Kovilpatti',125),
+(74,'Tiruchendur District Court','Justice Ragul Raj','Tiruchendur',136),
+(75,'Ettayapuram District Court','Justice Jagan Kumar','Ettayapuram',74),
+(76,'Kayalpattinam District Court','Justice Prem Kumar','Kayalpattinam',68),
+(77,'Srivaikundam District Court','Justice Sundar Raj','Srivaikundam',81),
+(78,'Ottapidaram District Court','Justice Mithran Kumar','Ottapidaram',76),
+(79,'Sathankulam District Court','Justice Aravind Kumar','Sathankulam',65),
+(80,'Kulasekarapattinam Court','Justice Sridhar Kumar','Kulasekarapattinam',58),
+
+(81,'Tiruppur East Court','Justice Nithin Raj','Tiruppur',143),
+(82,'Avinashi District Court','Justice Prakash Raj','Avinashi',118),
+(83,'Palladam District Court','Justice Rithik Kumar','Palladam',127),
+(84,'Udumalpet District Court','Justice Kamal Kumar','Udumalpet',132),
+(85,'Kangeyam District Court','Justice Arjun Kumar','Kangeyam',95),
+(86,'Karimangalam District Court','Justice Vikram Kumar','Karimangalam',84),
+(87,'Pennagaram District Court','Justice Ashok Kumar','Pennagaram',73),
+(88,'Harur District Court','Justice Kavin Raj','Harur',92),
+(89,'Bargur District Court','Justice Pradeep Kumar','Bargur',77),
+(90,'Kelamangalam District Court','Justice Hari Kumar','Kelamangalam',66),
+
+(91,'Tindivanam District Court','Justice Sarvesh Kumar','Tindivanam',139),
+(92,'Gingee District Court','Justice Prem Raj','Gingee',111),
+(93,'Ulundurpet District Court','Justice Ajay Kumar','Ulundurpet',128),
+(94,'Vanur District Court','Justice Sridhar Kumar','Vanur',86),
+(95,'Marakkanam District Court','Justice Harikrishnan','Marakkanam',72),
+(96,'Sankarapuram District Court','Justice Bharani Kumar','Sankarapuram',103),
+(97,'Vikravandi District Court','Justice Dinesh Kumar','Vikravandi',91),
+(98,'Jayankondam District Court','Justice Gokul Raj','Jayankondam',83),
+(99,'Sendurai District Court','Justice Kishore Kumar','Sendurai',69),
+(100,'Udayarpalayam District Court','Justice Sanjay Kumar','Udayarpalayam',74);
+
+select * from Courts;
+
+-- 5. Cases Table
+CREATE TABLE Cases (
+    case_id INT PRIMARY KEY,
+    case_title VARCHAR(100) NOT NULL,
+    case_type VARCHAR(100) NOT NULL,
+    case_status VARCHAR(50) NOT NULL,
+    officer_id INT,
+    criminal_id INT,
+    court_id INT,
+    filed_date DATE,
+
+    FOREIGN KEY (officer_id) REFERENCES Officers(officer_id),
+    FOREIGN KEY (criminal_id) REFERENCES Criminals(criminal_id),
+    FOREIGN KEY (court_id) REFERENCES Courts(court_id)
+);
+
+INSERT INTO Cases
+(case_id, case_title, case_type, case_status, officer_id, criminal_id, court_id, filed_date)
+VALUES
+(1,'Anna Nagar Theft Case','Theft','Open',1,1,1,'2023-01-16'),
+(2,'T Nagar Robbery Investigation','Robbery','Closed',2,2,2,'2023-02-11'),
+(3,'Online Banking Fraud','Fraud','Under Investigation',3,3,3,'2023-03-13'),
+(4,'Tambaram Assault Case','Assault','Open',4,4,4,'2023-04-06'),
+(5,'Cyber Attack Chennai','Cyber Crime','Closed',5,5,5,'2023-05-19'),
+(6,'Drug Smuggling Operation','Drug Trafficking','Under Investigation',6,6,6,'2023-06-21'),
+(7,'City Murder Investigation','Murder','Open',7,7,7,'2023-07-10'),
+(8,'Kidnapping Complaint Chennai','Kidnapping','Closed',8,8,8,'2023-08-15'),
+(9,'Burglary at Avadi','Burglary','Under Investigation',9,9,9,'2023-09-12'),
+(10,'Forgery Document Case','Forgery','Open',10,10,10,'2023-10-26'),
+
+(11,'KK Nagar Theft Case','Theft','Closed',11,11,11,'2023-01-20'),
+(12,'Melur Fraud Investigation','Fraud','Under Investigation',12,12,12,'2023-02-17'),
+(13,'Madurai Assault Case','Assault','Open',13,13,13,'2023-03-22'),
+(14,'Cyber Crime Madurai','Cyber Crime','Closed',14,14,14,'2023-04-18'),
+(15,'Palanganatham Robbery','Robbery','Under Investigation',15,15,15,'2023-05-23'),
+(16,'Drug Case Madurai','Drug Trafficking','Open',16,16,16,'2023-06-12'),
+(17,'Forgery Complaint Madurai','Forgery','Closed',17,17,17,'2023-07-19'),
+(18,'Burglary at Goripalayam','Burglary','Under Investigation',18,18,18,'2023-08-10'),
+(19,'Murder at Arappalayam','Murder','Open',19,19,19,'2023-09-24'),
+(20,'Kidnapping Villapuram','Kidnapping','Closed',20,20,20,'2023-10-31'),
+
+(21,'RS Puram Theft','Theft','Under Investigation',21,21,21,'2023-01-13'),
+(22,'Coimbatore Robbery','Robbery','Open',22,22,22,'2023-02-15'),
+(23,'Cyber Fraud Peelamedu','Cyber Crime','Closed',23,23,23,'2023-03-10'),
+(24,'Fraud Investigation Singanallur','Fraud','Under Investigation',24,24,24,'2023-04-29'),
+(25,'Drug Network Coimbatore','Drug Trafficking','Open',25,25,25,'2023-05-17'),
+(26,'Forgery Complaint Saravanampatti','Forgery','Closed',26,26,26,'2023-06-14'),
+(27,'Kidnap Case Ukkadam','Kidnapping','Under Investigation',27,27,27,'2023-07-22'),
+(28,'Town Hall Assault','Assault','Open',28,28,28,'2023-08-12'),
+(29,'Kuniyamuthur Burglary','Burglary','Closed',29,29,29,'2023-09-08'),
+(30,'Podanur Murder Investigation','Murder','Under Investigation',30,30,30,'2023-10-19'),
+
+(31,'Srirangam Theft Case','Theft','Open',31,31,31,'2023-01-12'),
+(32,'Fraud at Thillai Nagar','Fraud','Closed',32,32,32,'2023-02-20'),
+(33,'Woraiyur Assault','Assault','Under Investigation',33,33,33,'2023-03-23'),
+(34,'Cyber Crime Trichy','Cyber Crime','Open',34,34,34,'2023-04-13'),
+(35,'Robbery at KK Nagar','Robbery','Closed',35,35,35,'2023-05-21'),
+(36,'Drug Trafficking Trichy','Drug Trafficking','Under Investigation',36,36,36,'2023-06-18'),
+(37,'Burglary Complaint Trichy','Burglary','Open',37,37,37,'2023-07-15'),
+(38,'Forgery at Lalgudi','Forgery','Closed',38,38,38,'2023-08-09'),
+(39,'Kidnapping in Manapparai','Kidnapping','Under Investigation',39,39,39,'2023-09-11'),
+(40,'Musiri Murder Case','Murder','Open',40,40,40,'2023-10-28'),
+
+(41,'Fairlands Theft','Theft','Closed',41,41,41,'2023-01-15'),
+(42,'Fraud at Suramangalam','Fraud','Under Investigation',42,42,42,'2023-02-21'),
+(43,'Cyber Crime Salem','Cyber Crime','Open',43,43,43,'2023-03-17'),
+(44,'Robbery at Ammapet','Robbery','Closed',44,44,44,'2023-04-23'),
+(45,'Drug Case Salem','Drug Trafficking','Under Investigation',45,45,45,'2023-05-10'),
+(46,'Forgery Mettur','Forgery','Open',46,46,46,'2023-06-26'),
+(47,'Burglary Edappadi','Burglary','Closed',47,47,47,'2023-07-31'),
+(48,'Kidnapping Omalur','Kidnapping','Under Investigation',48,48,48,'2023-08-20'),
+(49,'Assault at Yercaud','Assault','Open',49,49,49,'2023-09-06'),
+(50,'Valapady Murder Case','Murder','Closed',50,50,50,'2023-10-14'),
+
+(51,'Erode Theft Case','Theft','Under Investigation',51,51,51,'2023-01-11'),
+(52,'Perundurai Fraud','Fraud','Open',52,52,52,'2023-02-16'),
+(53,'Robbery at Gobichettipalayam','Robbery','Closed',53,53,53,'2023-03-13'),
+(54,'Cyber Crime Bhavani','Cyber Crime','Under Investigation',54,54,54,'2023-04-09'),
+(55,'Drug Network Chennimalai','Drug Trafficking','Open',55,55,55,'2023-05-20'),
+(56,'Forgery Anthiyur','Forgery','Closed',56,56,56,'2023-06-12'),
+(57,'Kidnapping Kodumudi','Kidnapping','Under Investigation',57,57,57,'2023-07-10'),
+(58,'Burglary Sathyamangalam','Burglary','Open',58,58,58,'2023-08-18'),
+(59,'Murder Modakurichi','Murder','Closed',59,59,59,'2023-09-24'),
+(60,'Assault Nambiyur','Assault','Under Investigation',60,60,60,'2023-10-30'),
+
+(61,'Palayamkottai Theft','Theft','Open',61,61,61,'2023-01-14'),
+(62,'Fraud Tenkasi','Fraud','Closed',62,62,62,'2023-02-17'),
+(63,'Assault Ambasamudram','Assault','Under Investigation',63,63,63,'2023-03-19'),
+(64,'Cyber Crime Sankarankovil','Cyber Crime','Open',64,64,64,'2023-04-23'),
+(65,'Robbery Alangulam','Robbery','Closed',65,65,65,'2023-05-28'),
+(66,'Drug Case Cheranmahadevi','Drug Trafficking','Under Investigation',66,66,66,'2023-06-16'),
+(67,'Forgery Nanguneri','Forgery','Open',67,67,67,'2023-07-21'),
+(68,'Burglary Kadayanallur','Burglary','Closed',68,68,68,'2023-08-06'),
+(69,'Kidnapping Shenkottai','Kidnapping','Under Investigation',69,69,69,'2023-09-10'),
+(70,'Murder Veerakeralamputhur','Murder','Open',70,70,70,'2023-10-12'),
+
+(71,'Katpadi Theft','Theft','Closed',71,71,71,'2023-01-18'),
+(72,'Gudiyatham Fraud','Fraud','Under Investigation',72,72,72,'2023-02-15'),
+(73,'Ranipet Robbery','Robbery','Open',73,73,73,'2023-03-21'),
+(74,'Cyber Crime Arcot','Cyber Crime','Closed',74,74,74,'2023-04-11'),
+(75,'Drug Trafficking Walajapet','Drug Trafficking','Under Investigation',75,75,75,'2023-05-25'),
+
+(76,'Forgery Arakkonam','Forgery','Open',76,76,76,'2023-06-19'),
+(77,'Kidnapping Ambur','Kidnapping','Closed',77,77,77,'2023-07-14'),
+(78,'Burglary Vaniyambadi','Burglary','Under Investigation',78,78,78,'2023-08-29'),
+(79,'Assault Pernambut','Assault','Open',79,79,79,'2023-09-15'),
+(80,'Murder Melvisharam','Murder','Closed',80,80,80,'2023-10-22');
+
+select * from Cases;
+
+-- 6. Complaints Table
+CREATE TABLE Complaints (
+    complaint_id INT PRIMARY KEY,
+    complainant_name VARCHAR(100),
+    complaint_type VARCHAR(100),
+    complaint_date DATE,
+    description TEXT,
+    station_id INT,
+    FOREIGN KEY (station_id) REFERENCES PoliceStations(station_id)
+);
+INSERT INTO Complaints
+(complaint_id, complainant_name, complaint_type, complaint_date, description, station_id)
+VALUES
+(1,'Arun Kumar','Theft','2024-01-01','Mobile phone stolen near bus stand',1),
+(2,'Priya Devi','Fraud','2024-01-02','Online payment scam reported',2),
+(3,'Suresh Raj','Assault','2024-01-03','Physical assault complaint',3),
+(4,'Karthika','Cyber Crime','2024-01-04','Social media account hacked',4),
+(5,'Mohan Kumar','Robbery','2024-01-05','Chain snatching incident',5),
+(6,'Deepa Sharma','Forgery','2024-01-06','Fake documents submitted',6),
+(7,'Ajith Kumar','Burglary','2024-01-07','House burglary complaint',7),
+(8,'Praveen Raj','Kidnapping','2024-01-08','Missing child complaint',8),
+(9,'Lavanya','Drug Trafficking','2024-01-09','Illegal drug sale information',9),
+(10,'Ravi Kumar','Murder','2024-01-10','Suspicious death complaint',10),
+
+(11,'Hari Prasad','Theft','2024-01-11','Bike stolen from parking area',11),
+(12,'Anitha Devi','Fraud','2024-01-12','ATM card fraud complaint',12),
+(13,'Ganesh Kumar','Cyber Crime','2024-01-13','Fake website scam',13),
+(14,'Pavithra','Assault','2024-01-14','Neighbor dispute assault',14),
+(15,'Balaji Kumar','Robbery','2024-01-15','Cash robbery complaint',15),
+(16,'Rajesh Kumar','Forgery','2024-01-16','Cheque forgery reported',16),
+(17,'Saravanan','Burglary','2024-01-17','Jewelry stolen from home',17),
+(18,'Divya','Kidnapping','2024-01-18','Person missing complaint',18),
+(19,'Madhan Raj','Drug Trafficking','2024-01-19','Drug transport information',19),
+(20,'Keerthi','Murder','2024-01-20','Murder suspicion complaint',20),
+
+(21,'Naveen Kumar','Theft','2024-01-21','Laptop theft complaint',21),
+(22,'Harish Kumar','Fraud','2024-01-22','UPI fraud reported',22),
+(23,'Sanjana','Cyber Crime','2024-01-23','Email hacking complaint',23),
+(24,'Raghavan','Assault','2024-01-24','Road rage assault case',24),
+(25,'Muthu Kumar','Robbery','2024-01-25','Bag snatching complaint',25),
+(26,'Arvind Kumar','Forgery','2024-01-26','Property document forgery',26),
+(27,'Hari Kumar','Burglary','2024-01-27','Office burglary complaint',27),
+(28,'Murugan','Kidnapping','2024-01-28','Teenager missing complaint',28),
+(29,'Sathya Raj','Drug Trafficking','2024-01-29','Illegal substance sale',29),
+(30,'Karthikeyan','Murder','2024-01-30','Unknown body identified',30),
+
+(31,'Ramesh Babu','Theft','2024-02-01','Purse stolen in market',31),
+(32,'Raj Kumar','Fraud','2024-02-02','Insurance fraud complaint',32),
+(33,'Sathish Kumar','Cyber Crime','2024-02-03','OTP scam complaint',33),
+(34,'Manoj Kumar','Assault','2024-02-04','Fight near shopping mall',34),
+(35,'Prakash Raj','Robbery','2024-02-05','Robbery in ATM center',35),
+(36,'Sudhakar','Forgery','2024-02-06','Duplicate certificates issue',36),
+(37,'Anand Kumar','Burglary','2024-02-07','Warehouse burglary complaint',37),
+(38,'Jeevan Kumar','Kidnapping','2024-02-08','Missing woman complaint',38),
+(39,'Kumaravel','Drug Trafficking','2024-02-09','Drug storage complaint',39),
+(40,'Prabhu Kumar','Murder','2024-02-10','Murder investigation request',40),
+
+(41,'Suresh Babu','Theft','2024-02-11','Gold theft complaint',41),
+(42,'Hariharan','Fraud','2024-02-12','Loan scam complaint',42),
+(43,'Siva Kumar','Cyber Crime','2024-02-13','Fake app fraud',43),
+(44,'Ravi Chandran','Assault','2024-02-14','Violence complaint',44),
+(45,'Keerthana','Robbery','2024-02-15','Robbery at jewelry shop',45),
+(46,'Anbu Selvan','Forgery','2024-02-16','Signature forgery case',46),
+(47,'Harini','Burglary','2024-02-17','Night burglary complaint',47),
+(48,'Pradeep Kumar','Kidnapping','2024-02-18','Child kidnapping complaint',48),
+(49,'Vinod Kumar','Drug Trafficking','2024-02-19','Illegal medicine sale',49),
+(50,'Sangeetha','Murder','2024-02-20','Attempt murder complaint',50),
+
+(51,'Arul Kumar','Theft','2024-02-21','Vehicle theft complaint',51),
+(52,'Naveen Raj','Fraud','2024-02-22','Online shopping fraud',52),
+(53,'Vijay Kumar','Cyber Crime','2024-02-23','Bank account hacking',53),
+(54,'Keerthi','Assault','2024-02-24','College fight complaint',54),
+(55,'Prakash Kumar','Robbery','2024-02-25','Street robbery case',55),
+(56,'Ramesh Kumar','Forgery','2024-02-26','ID card forgery complaint',56),
+(57,'Suresh Raj','Burglary','2024-02-27','Apartment burglary',57),
+(58,'Saravanan','Kidnapping','2024-02-28','Missing student complaint',58),
+(59,'Dinesh Kumar','Drug Trafficking','2024-03-01','Drug peddling complaint',59),
+(60,'Balaji Kumar','Murder','2024-03-02','Suspicious murder complaint',60),
+
+(61,'Rajesh Kumar','Theft','2024-03-03','Scooter theft complaint',61),
+(62,'Madhan Kumar','Fraud','2024-03-04','Fake investment scam',62),
+(63,'Murugan','Cyber Crime','2024-03-05','Instagram hacking complaint',63),
+(64,'Hari Kumar','Assault','2024-03-06','Workplace assault complaint',64),
+(65,'Siva Kumar','Robbery','2024-03-07','Highway robbery case',65),
+(66,'Ravi Kumar','Forgery','2024-03-08','Land document forgery',66),
+(67,'Ganesh Kumar','Burglary','2024-03-09','Shop burglary complaint',67),
+(68,'Ajith Kumar','Kidnapping','2024-03-10','Minor missing complaint',68),
+(69,'Sarath Kumar','Drug Trafficking','2024-03-11','Illegal drug movement',69),
+(70,'Anand Kumar','Murder','2024-03-12','Murder witness complaint',70),
+
+(71,'Raghavan','Theft','2024-03-13','Jewelry theft complaint',71),
+(72,'Muthu Kumar','Fraud','2024-03-14','Credit card scam',72),
+(73,'Hari Prasad','Cyber Crime','2024-03-15','Phishing complaint',73),
+(74,'Arvind Kumar','Assault','2024-03-16','Public fight complaint',74),
+(75,'Sudhakar','Robbery','2024-03-17','Petrol bunk robbery',75),
+(76,'Anand Raj','Forgery','2024-03-18','Fake agreement complaint',76),
+(77,'Jeevan Kumar','Burglary','2024-03-19','Office break-in complaint',77),
+(78,'Kumaravel','Kidnapping','2024-03-20','Missing employee complaint',78),
+(79,'Prabhu Kumar','Drug Trafficking','2024-03-21','Drug transport issue',79),
+(80,'Suresh Raj','Murder','2024-03-22','Family murder complaint',80),
+(81,'Hariharan','Theft','2024-03-23','Money stolen from hostel room',81),
+(82,'Sathya Raj','Fraud','2024-03-24','Fake lottery scam complaint',82),
+(83,'Karthikeyan','Cyber Crime','2024-03-25','Facebook account hacked',83),
+(84,'Ramesh Babu','Assault','2024-03-26','Physical attack near market',84),
+(85,'Raj Kumar','Robbery','2024-03-27','Mobile robbery complaint',85),
+(86,'Sathish Kumar','Forgery','2024-03-28','Duplicate mark sheet complaint',86),
+(87,'Murugan','Burglary','2024-03-29','House lock broken and theft',87),
+(88,'Manoj Kumar','Kidnapping','2024-03-30','Missing school student',88),
+(89,'Karthik Raj','Drug Trafficking','2024-03-31','Drug selling complaint',89),
+(90,'Hari Kumar','Murder','2024-04-01','Murder threat complaint',90),
+
+(91,'Siva Kumar','Theft','2024-04-02','Bag stolen in bus',91),
+(92,'Ravi Kumar','Fraud','2024-04-03','Bank fraud reported',92),
+(93,'Ganesh Kumar','Cyber Crime','2024-04-04','Online scam complaint',93),
+(94,'Ajith Kumar','Assault','2024-04-05','Street fight issue',94),
+(95,'Saravanan','Robbery','2024-04-06','Robbery near ATM',95),
+(96,'Dinesh Kumar','Forgery','2024-04-07','Certificate forgery case',96),
+(97,'Balaji Kumar','Burglary','2024-04-08','Office burglary complaint',97),
+(98,'Prakash Raj','Kidnapping','2024-04-09','Child missing complaint',98),
+(99,'Raghavan','Drug Trafficking','2024-04-10','Illegal drug complaint',99),
+(100,'Muthu Kumar','Murder','2024-04-11','Suspicious death report',100),
+
+(101,'Arvind Kumar','Theft','2024-04-12','Vehicle theft complaint',101),
+(102,'Sudhakar','Fraud','2024-04-13','Insurance fraud issue',102),
+(103,'Anand Kumar','Cyber Crime','2024-04-14','UPI hacking complaint',103),
+(104,'Jeevan Kumar','Assault','2024-04-15','College violence complaint',104),
+(105,'Kumaravel','Robbery','2024-04-16','Jewelry robbery case',105),
+(106,'Prabhu Kumar','Forgery','2024-04-17','Property forgery complaint',106),
+(107,'Suresh Raj','Burglary','2024-04-18','Night house burglary',107),
+(108,'Hariharan','Kidnapping','2024-04-19','Woman missing complaint',108),
+(109,'Sathya Raj','Drug Trafficking','2024-04-20','Drug storage complaint',109),
+(110,'Karthikeyan','Murder','2024-04-21','Attempt murder complaint',110),
+
+(111,'Ramesh Babu','Theft','2024-04-22','Wallet theft in train',111),
+(112,'Raj Kumar','Fraud','2024-04-23','Online shopping scam',112),
+(113,'Sathish Kumar','Cyber Crime','2024-04-24','Fake app hacking issue',113),
+(114,'Murugan','Assault','2024-04-25','Public assault complaint',114),
+(115,'Manoj Kumar','Robbery','2024-04-26','Cash robbery case',115),
+(116,'Karthik Raj','Forgery','2024-04-27','Cheque forgery complaint',116),
+(117,'Hari Kumar','Burglary','2024-04-28','Store burglary complaint',117),
+(118,'Siva Kumar','Kidnapping','2024-04-29','Teenager missing report',118),
+(119,'Ravi Kumar','Drug Trafficking','2024-04-30','Drug supplier complaint',119),
+(120,'Ganesh Kumar','Murder','2024-05-01','Family murder issue',120),
+
+(121,'Ajith Kumar','Theft','2024-05-02','Bike theft complaint',121),
+(122,'Saravanan','Fraud','2024-05-03','ATM fraud complaint',122),
+(123,'Dinesh Kumar','Cyber Crime','2024-05-04','Email hacking complaint',123),
+(124,'Balaji Kumar','Assault','2024-05-05','Workplace assault issue',124),
+(125,'Prakash Raj','Robbery','2024-05-06','Robbery in supermarket',125),
+(126,'Raghavan','Forgery','2024-05-07','Document forgery complaint',126),
+(127,'Muthu Kumar','Burglary','2024-05-08','Warehouse burglary issue',127),
+(128,'Arvind Kumar','Kidnapping','2024-05-09','Missing child complaint',128),
+(129,'Sudhakar','Drug Trafficking','2024-05-10','Illegal drug transport',129),
+(130,'Anand Kumar','Murder','2024-05-11','Murder suspicion case',130),
+
+(131,'Jeevan Kumar','Theft','2024-05-12','Gold theft complaint',131),
+(132,'Kumaravel','Fraud','2024-05-13','Investment fraud complaint',132),
+(133,'Prabhu Kumar','Cyber Crime','2024-05-14','Social media scam',133),
+(134,'Suresh Raj','Assault','2024-05-15','Violence near college',134),
+(135,'Hariharan','Robbery','2024-05-16','Street robbery complaint',135),
+(136,'Sathya Raj','Forgery','2024-05-17','Fake ID complaint',136),
+(137,'Karthikeyan','Burglary','2024-05-18','Apartment burglary issue',137),
+(138,'Ramesh Babu','Kidnapping','2024-05-19','Missing employee complaint',138),
+(139,'Raj Kumar','Drug Trafficking','2024-05-20','Drug dealer complaint',139),
+(140,'Sathish Kumar','Murder','2024-05-21','Attempt to murder issue',140),
+
+(141,'Murugan','Theft','2024-05-22','Phone theft complaint',141),
+(142,'Manoj Kumar','Fraud','2024-05-23','Loan fraud issue',142),
+(143,'Karthik Raj','Cyber Crime','2024-05-24','Website hacking complaint',143),
+(144,'Hari Kumar','Assault','2024-05-25','Domestic violence complaint',144),
+(145,'Siva Kumar','Robbery','2024-05-26','Cash snatching issue',145),
+(146,'Ravi Kumar','Forgery','2024-05-27','Fake signature complaint',146),
+(147,'Ganesh Kumar','Burglary','2024-05-28','Office break-in complaint',147),
+(148,'Ajith Kumar','Kidnapping','2024-05-29','Missing student issue',148),
+(149,'Saravanan','Drug Trafficking','2024-05-30','Drug peddling complaint',149),
+(150,'Dinesh Kumar','Murder','2024-05-31','Unknown death complaint',150),
+
+(151,'Balaji Kumar','Theft','2024-06-01','Jewelry theft report',151),
+(152,'Prakash Raj','Fraud','2024-06-02','Insurance cheating complaint',152),
+(153,'Raghavan','Cyber Crime','2024-06-03','Phishing attack complaint',153),
+(154,'Muthu Kumar','Assault','2024-06-04','Road fight complaint',154),
+(155,'Arvind Kumar','Robbery','2024-06-05','Shop robbery issue',155),
+(156,'Sudhakar','Forgery','2024-06-06','Duplicate records complaint',156),
+(157,'Anand Kumar','Burglary','2024-06-07','House burglary report',157),
+(158,'Jeevan Kumar','Kidnapping','2024-06-08','Minor missing complaint',158),
+(159,'Kumaravel','Drug Trafficking','2024-06-09','Illegal medicine transport',159),
+(160,'Prabhu Kumar','Murder','2024-06-10','Suspicious murder report',160),
+
+(161,'Suresh Raj','Theft','2024-06-11','Bike theft near shopping mall',161),
+(162,'Hariharan','Fraud','2024-06-12','Credit card fraud complaint',162),
+(163,'Sathya Raj','Cyber Crime','2024-06-13','Online account hacked',163),
+(164,'Karthikeyan','Assault','2024-06-14','Physical assault in street',164),
+(165,'Ramesh Babu','Robbery','2024-06-15','Robbery near bus stop',165),
+(166,'Raj Kumar','Forgery','2024-06-16','Fake land document issue',166),
+(167,'Sathish Kumar','Burglary','2024-06-17','Burglary in office building',167),
+(168,'Murugan','Kidnapping','2024-06-18','Missing woman complaint',168),
+(169,'Manoj Kumar','Drug Trafficking','2024-06-19','Illegal drug trade report',169),
+(170,'Karthik Raj','Murder','2024-06-20','Murder attempt complaint',170),
+
+(171,'Hari Kumar','Theft','2024-06-21','Laptop theft complaint',171),
+(172,'Siva Kumar','Fraud','2024-06-22','Online payment scam',172),
+(173,'Ravi Kumar','Cyber Crime','2024-06-23','Social media fraud issue',173),
+(174,'Ganesh Kumar','Assault','2024-06-24','Assault during argument',174),
+(175,'Ajith Kumar','Robbery','2024-06-25','Cash robbery complaint',175),
+(176,'Saravanan','Forgery','2024-06-26','Cheque forgery issue',176),
+(177,'Dinesh Kumar','Burglary','2024-06-27','House break-in complaint',177),
+(178,'Balaji Kumar','Kidnapping','2024-06-28','Child missing complaint',178),
+(179,'Prakash Raj','Drug Trafficking','2024-06-29','Drug movement information',179),
+(180,'Raghavan','Murder','2024-06-30','Suspicious death complaint',180),
+
+(181,'Muthu Kumar','Theft','2024-07-01','Mobile theft in train',181),
+(182,'Arvind Kumar','Fraud','2024-07-02','Bank account fraud issue',182),
+(183,'Sudhakar','Cyber Crime','2024-07-03','Email hacking complaint',183),
+(184,'Anand Kumar','Assault','2024-07-04','Violence complaint near shop',184),
+(185,'Jeevan Kumar','Robbery','2024-07-05','Jewelry robbery case',185),
+(186,'Kumaravel','Forgery','2024-07-06','Certificate forgery complaint',186),
+(187,'Prabhu Kumar','Burglary','2024-07-07','Apartment burglary complaint',187),
+(188,'Suresh Raj','Kidnapping','2024-07-08','Teenager missing complaint',188),
+(189,'Hariharan','Drug Trafficking','2024-07-09','Illegal medicine complaint',189),
+(190,'Sathya Raj','Murder','2024-07-10','Family murder complaint',190),
+
+(191,'Karthikeyan','Theft','2024-07-11','Purse theft complaint',191),
+(192,'Ramesh Babu','Fraud','2024-07-12','Investment fraud issue',192),
+(193,'Raj Kumar','Cyber Crime','2024-07-13','UPI fraud complaint',193),
+(194,'Sathish Kumar','Assault','2024-07-14','Street fight complaint',194),
+(195,'Murugan','Robbery','2024-07-15','ATM robbery complaint',195),
+(196,'Manoj Kumar','Forgery','2024-07-16','Property forgery issue',196),
+(197,'Karthik Raj','Burglary','2024-07-17','Warehouse burglary complaint',197),
+(198,'Hari Kumar','Kidnapping','2024-07-18','Missing school student',198),
+(199,'Siva Kumar','Drug Trafficking','2024-07-19','Drug supplier complaint',199),
+(200,'Ravi Kumar','Murder','2024-07-20','Attempt murder report',200);
+
+select * from Complaints;
+
+-- 7. FIR Table
+CREATE TABLE FIR (
+    fir_id INT PRIMARY KEY,
+    complaint_id INT,
+    station_id INT,
+    fir_date DATE,
+    description TEXT,
+    officer_id INT,
+    FOREIGN KEY (complaint_id) REFERENCES Complaints(complaint_id),
+    FOREIGN KEY (station_id) REFERENCES PoliceStations(station_id),
+    FOREIGN KEY (officer_id) REFERENCES Officers(officer_id)
+);
+INSERT INTO FIR
+(fir_id, complaint_id, station_id, fir_date, description, officer_id)
+VALUES
+(1,1,1,'2024-01-02','FIR registered for mobile theft case',1),
+(2,2,2,'2024-01-03','FIR registered for online fraud',2),
+(3,3,3,'2024-01-04','FIR registered for assault complaint',3),
+(4,4,4,'2024-01-05','FIR registered for cyber crime issue',4),
+(5,5,5,'2024-01-06','FIR registered for robbery case',5),
+(6,6,6,'2024-01-07','FIR registered for forgery complaint',6),
+(7,7,7,'2024-01-08','FIR registered for burglary incident',7),
+(8,8,8,'2024-01-09','FIR registered for kidnapping case',8),
+(9,9,9,'2024-01-10','FIR registered for drug trafficking',9),
+(10,10,10,'2024-01-11','FIR registered for murder complaint',10),
+
+(11,11,11,'2024-01-12','FIR filed for bike theft',11),
+(12,12,12,'2024-01-13','FIR filed for ATM fraud',12),
+(13,13,13,'2024-01-14','FIR filed for fake website scam',13),
+(14,14,14,'2024-01-15','FIR filed for physical assault',14),
+(15,15,15,'2024-01-16','FIR filed for chain robbery',15),
+(16,16,16,'2024-01-17','FIR filed for cheque forgery',16),
+(17,17,17,'2024-01-18','FIR filed for house burglary',17),
+(18,18,18,'2024-01-19','FIR filed for missing person case',18),
+(19,19,19,'2024-01-20','FIR filed for illegal drug sale',19),
+(20,20,20,'2024-01-21','FIR filed for suspicious death',20),
+
+(21,21,21,'2024-01-22','FIR registered for laptop theft',21),
+(22,22,22,'2024-01-23','FIR registered for UPI fraud',22),
+(23,23,23,'2024-01-24','FIR registered for email hacking',23),
+(24,24,24,'2024-01-25','FIR registered for road rage assault',24),
+(25,25,25,'2024-01-26','FIR registered for bag snatching',25),
+(26,26,26,'2024-01-27','FIR registered for property forgery',26),
+(27,27,27,'2024-01-28','FIR registered for office burglary',27),
+(28,28,28,'2024-01-29','FIR registered for teenager missing',28),
+(29,29,29,'2024-01-30','FIR registered for illegal substance sale',29),
+(30,30,30,'2024-01-31','FIR registered for murder investigation',30),
+
+(31,31,31,'2024-02-01','FIR filed for purse theft',31),
+(32,32,32,'2024-02-02','FIR filed for insurance fraud',32),
+(33,33,33,'2024-02-03','FIR filed for OTP scam',33),
+(34,34,34,'2024-02-04','FIR filed for violence complaint',34),
+(35,35,35,'2024-02-05','FIR filed for ATM robbery',35),
+(36,36,36,'2024-02-06','FIR filed for fake certificate issue',36),
+(37,37,37,'2024-02-07','FIR filed for warehouse burglary',37),
+(38,38,38,'2024-02-08','FIR filed for missing woman case',38),
+(39,39,39,'2024-02-09','FIR filed for drug storage complaint',39),
+(40,40,40,'2024-02-10','FIR filed for murder investigation',40),
+
+(41,41,41,'2024-02-11','FIR registered for gold theft',41),
+(42,42,42,'2024-02-12','FIR registered for loan scam',42),
+(43,43,43,'2024-02-13','FIR registered for fake app fraud',43),
+(44,44,44,'2024-02-14','FIR registered for public assault',44),
+(45,45,45,'2024-02-15','FIR registered for jewelry robbery',45),
+(46,46,46,'2024-02-16','FIR registered for signature forgery',46),
+(47,47,47,'2024-02-17','FIR registered for night burglary',47),
+(48,48,48,'2024-02-18','FIR registered for child kidnapping',48),
+(49,49,49,'2024-02-19','FIR registered for illegal medicine sale',49),
+(50,50,50,'2024-02-20','FIR registered for attempt murder',50),
+
+(51,51,51,'2024-02-21','FIR filed for vehicle theft',51),
+(52,52,52,'2024-02-22','FIR filed for online shopping fraud',52),
+(53,53,53,'2024-02-23','FIR filed for bank hacking case',53),
+(54,54,54,'2024-02-24','FIR filed for college assault',54),
+(55,55,55,'2024-02-25','FIR filed for street robbery',55),
+(56,56,56,'2024-02-26','FIR filed for ID forgery',56),
+(57,57,57,'2024-02-27','FIR filed for apartment burglary',57),
+(58,58,58,'2024-02-28','FIR filed for missing student',58),
+(59,59,59,'2024-03-01','FIR filed for drug peddling',59),
+(60,60,60,'2024-03-02','FIR filed for suspicious murder',60),
+
+(61,61,61,'2024-03-03','FIR registered for scooter theft',61),
+(62,62,62,'2024-03-04','FIR registered for fake investment scam',62),
+(63,63,63,'2024-03-05','FIR registered for Instagram hacking',63),
+(64,64,64,'2024-03-06','FIR registered for workplace assault',64),
+(65,65,65,'2024-03-07','FIR registered for highway robbery',65),
+(66,66,66,'2024-03-08','FIR registered for land forgery',66),
+(67,67,67,'2024-03-09','FIR registered for shop burglary',67),
+(68,68,68,'2024-03-10','FIR registered for missing minor case',68),
+(69,69,69,'2024-03-11','FIR registered for illegal drug movement',69),
+(70,70,70,'2024-03-12','FIR registered for murder witness case',70),
+
+(71,71,71,'2024-03-13','FIR filed for jewelry theft',71),
+(72,72,72,'2024-03-14','FIR filed for credit card scam',72),
+(73,73,73,'2024-03-15','FIR filed for phishing complaint',73),
+(74,74,74,'2024-03-16','FIR filed for public fight',74),
+(75,75,75,'2024-03-17','FIR filed for petrol bunk robbery',75),
+
+(76,76,76,'2024-03-18','FIR filed for fake agreement issue',76),
+(77,77,77,'2024-03-19','FIR filed for office break-in',77),
+(78,78,78,'2024-03-20','FIR filed for missing employee',78),
+(79,79,79,'2024-03-21','FIR filed for drug transport issue',79),
+(80,80,80,'2024-03-22','FIR filed for family murder complaint',80),
+
+(81,81,81,'2024-03-23','FIR registered for hostel theft',81),
+(82,82,82,'2024-03-24','FIR registered for fake lottery scam',82),
+(83,83,83,'2024-03-25','FIR registered for Facebook hacking',83),
+(84,84,84,'2024-03-26','FIR registered for market assault',84),
+(85,85,85,'2024-03-27','FIR registered for mobile robbery',85),
+(86,86,86,'2024-03-28','FIR registered for fake mark sheet',86),
+(87,87,87,'2024-03-29','FIR registered for house theft',87),
+(88,88,88,'2024-03-30','FIR registered for missing student',88),
+(89,89,89,'2024-03-31','FIR registered for drug selling',89),
+(90,90,90,'2024-04-01','FIR registered for murder threat',90),
+
+(91,91,91,'2024-04-02','FIR filed for bus theft case',91),
+(92,92,92,'2024-04-03','FIR filed for banking fraud',92),
+(93,93,93,'2024-04-04','FIR filed for online scam',93),
+(94,94,94,'2024-04-05','FIR filed for street fight',94),
+(95,95,95,'2024-04-06','FIR filed for ATM robbery',95),
+(96,96,96,'2024-04-07','FIR filed for certificate forgery',96),
+(97,97,97,'2024-04-08','FIR filed for office burglary',97),
+(98,98,98,'2024-04-09','FIR filed for child missing',98),
+(99,99,99,'2024-04-10','FIR filed for illegal drug trade',99),
+(100,100,100,'2024-04-11','FIR filed for suspicious death',100),
+
+(101,101,101,'2024-04-12','FIR registered for laptop robbery',101),
+(102,102,102,'2024-04-13','FIR registered for UPI fraud case',102),
+(103,103,103,'2024-04-14','FIR registered for email hacking complaint',103),
+(104,104,104,'2024-04-15','FIR registered for public assault case',104),
+(105,105,105,'2024-04-16','FIR registered for chain snatching',105),
+(106,106,106,'2024-04-17','FIR registered for document forgery',106),
+(107,107,107,'2024-04-18','FIR registered for house burglary',107),
+(108,108,108,'2024-04-19','FIR registered for missing person case',108),
+(109,109,109,'2024-04-20','FIR registered for drug trafficking',109),
+(110,110,110,'2024-04-21','FIR registered for murder investigation',110),
+
+(111,111,111,'2024-04-22','FIR filed for vehicle theft',111),
+(112,112,112,'2024-04-23','FIR filed for ATM fraud',112),
+(113,113,113,'2024-04-24','FIR filed for online scam case',113),
+(114,114,114,'2024-04-25','FIR filed for road fight complaint',114),
+(115,115,115,'2024-04-26','FIR filed for robbery at bus stand',115),
+(116,116,116,'2024-04-27','FIR filed for fake certificate issue',116),
+(117,117,117,'2024-04-28','FIR filed for shop burglary',117),
+(118,118,118,'2024-04-29','FIR filed for missing student case',118),
+(119,119,119,'2024-04-30','FIR filed for illegal drug supply',119),
+(120,120,120,'2024-05-01','FIR filed for murder threat case',120),
+
+(121,121,121,'2024-05-02','FIR registered for purse theft',121),
+(122,122,122,'2024-05-03','FIR registered for loan scam case',122),
+(123,123,123,'2024-05-04','FIR registered for Instagram hacking',123),
+(124,124,124,'2024-05-05','FIR registered for physical assault',124),
+(125,125,125,'2024-05-06','FIR registered for jewelry robbery',125),
+(126,126,126,'2024-05-07','FIR registered for land forgery case',126),
+(127,127,127,'2024-05-08','FIR registered for office break-in',127),
+(128,128,128,'2024-05-09','FIR registered for missing minor case',128),
+(129,129,129,'2024-05-10','FIR registered for drug selling case',129),
+(130,130,130,'2024-05-11','FIR registered for attempted murder',130),
+
+(131,131,131,'2024-05-12','FIR filed for mobile theft case',131),
+(132,132,132,'2024-05-13','FIR filed for banking fraud complaint',132),
+(133,133,133,'2024-05-14','FIR filed for phishing scam',133),
+(134,134,134,'2024-05-15','FIR filed for street fight case',134),
+(135,135,135,'2024-05-16','FIR filed for ATM robbery incident',135),
+(136,136,136,'2024-05-17','FIR filed for fake document case',136),
+(137,137,137,'2024-05-18','FIR filed for house burglary case',137),
+(138,138,138,'2024-05-19','FIR filed for missing woman case',138),
+(139,139,139,'2024-05-20','FIR filed for drug trafficking network',139),
+(140,140,140,'2024-05-21','FIR filed for murder case investigation',140),
+
+(141,141,141,'2024-05-22','FIR registered for bike theft',141),
+(142,142,142,'2024-05-23','FIR registered for online fraud scam',142),
+(143,143,143,'2024-05-24','FIR registered for email hacking case',143),
+(144,144,144,'2024-05-25','FIR registered for public assault issue',144),
+(145,145,145,'2024-05-26','FIR registered for chain robbery',145),
+(146,146,146,'2024-05-27','FIR registered for certificate forgery',146),
+(147,147,147,'2024-05-28','FIR registered for apartment burglary',147),
+(148,148,148,'2024-05-29','FIR registered for missing student case',148),
+(149,149,149,'2024-05-30','FIR registered for illegal drug trade',149),
+(150,150,150,'2024-05-31','FIR registered for murder investigation case',150);
+
+select * from FIR;
+-- 8. Evidence Table
+CREATE TABLE Evidence (
+    evidence_id INT PRIMARY KEY, 
+    case_id INT NOT NULL,  
+    evidence_type VARCHAR(100) NOT NULL,    
+    description TEXT NOT NULL,   
+    collected_by INT NOT NULL,  
+    collected_date DATE NOT NULL,   
+    UNIQUE (evidence_id),   
+    FOREIGN KEY (case_id) REFERENCES Cases(case_id),
+    FOREIGN KEY (collected_by) REFERENCES Officers(officer_id)
+);
+INSERT INTO Evidence
+(evidence_id, case_id, evidence_type, description, collected_by, collected_date)
+VALUES
+(1,1,'Mobile Phone','Stolen mobile recovered from suspect',1,'2024-01-02'),
+(2,2,'Bank Statement','Fraud transaction proof documents',2,'2024-01-03'),
+(3,3,'CCTV Footage','Assault incident video proof',3,'2024-01-04'),
+(4,4,'Laptop','Cyber crime device seized',4,'2024-01-05'),
+(5,5,'Jewellery','Robbery stolen gold chain recovered',5,'2024-01-06'),
+(6,6,'Fake Document','Forgery certificate seized',6,'2024-01-07'),
+(7,7,'Weapon','Knife used in burglary case',7,'2024-01-08'),
+(8,8,'Phone Records','Kidnapping call trace logs',8,'2024-01-09'),
+(9,9,'Drug Packet','Illegal substance seized',9,'2024-01-10'),
+(10,10,'Blood Sample','Murder crime scene evidence',10,'2024-01-11'),
+
+(11,11,'Bike','Stolen vehicle recovered',11,'2024-01-12'),
+(12,12,'ATM Slip','Fraud transaction proof',12,'2024-01-13'),
+(13,13,'Email Logs','Cyber scam proof data',13,'2024-01-14'),
+(14,14,'CCTV Clip','Assault footage',14,'2024-01-15'),
+(15,15,'Gold Chain','Robbery item seized',15,'2024-01-16'),
+(16,16,'Cheque Book','Forgery evidence document',16,'2024-01-17'),
+(17,17,'Broken Lock','Burglary entry proof',17,'2024-01-18'),
+(18,18,'Phone GPS Data','Missing person tracking data',18,'2024-01-19'),
+(19,19,'Drug Samples','Illegal narcotics seized',19,'2024-01-20'),
+(20,20,'Knife','Murder weapon recovered',20,'2024-01-21'),
+
+(21,21,'Laptop','Stolen laptop recovered',21,'2024-01-22'),
+(22,22,'UPI Logs','Fraud transaction proof',22,'2024-01-23'),
+(23,23,'Hacked Account Data','Cyber crime evidence',23,'2024-01-24'),
+(24,24,'Medical Report','Assault injury proof',24,'2024-01-25'),
+(25,25,'Bag','Snatched bag recovered',25,'2024-01-26'),
+(26,26,'Fake Deed','Property forgery document',26,'2024-01-27'),
+(27,27,'Security Footage','Burglary CCTV video',27,'2024-01-28'),
+(28,28,'School ID','Missing person identity proof',28,'2024-01-29'),
+(29,29,'Drug Packet','Illegal drug seizure',29,'2024-01-30'),
+(30,30,'Blood Sample','Murder evidence collected',30,'2024-01-31'),
+
+(31,31,'Wallet','Theft item recovered',31,'2024-02-01'),
+(32,32,'Insurance Docs','Fraud proof documents',32,'2024-02-02'),
+(33,33,'Mobile Logs','OTP scam data',33,'2024-02-03'),
+(34,34,'CCTV Video','Violence proof footage',34,'2024-02-04'),
+(35,35,'Cash Bundle','ATM robbery evidence',35,'2024-02-05'),
+(36,36,'Fake Certificate','Forgery proof',36,'2024-02-06'),
+(37,37,'Tools','Burglary tools recovered',37,'2024-02-07'),
+(38,38,'Clothing','Missing person evidence',38,'2024-02-08'),
+(39,39,'Drug Sample','Illegal substance',39,'2024-02-09'),
+(40,40,'Knife','Murder weapon',40,'2024-02-10'),
+
+(41,41,'Gold Ring','Theft evidence recovered',41,'2024-02-11'),
+(42,42,'Loan Papers','Fraud proof documents',42,'2024-02-12'),
+(43,43,'Mobile Data','Fake app scam proof',43,'2024-02-13'),
+(44,44,'Injury Report','Assault medical report',44,'2024-02-14'),
+(45,45,'Jewellery Box','Robbery item',45,'2024-02-15'),
+(46,46,'Signature Copy','Forgery evidence',46,'2024-02-16'),
+(47,47,'Broken Window','Burglary proof',47,'2024-02-17'),
+(48,48,'School Bag','Kidnapping victim item',48,'2024-02-18'),
+(49,49,'Medicine Pack','Illegal drug sale evidence',49,'2024-02-19'),
+(50,50,'Knife','Murder weapon recovered',50,'2024-02-20'),
+
+(51,51,'Bike','Vehicle theft recovery',51,'2024-02-21'),
+(52,52,'Credit Card','Fraud evidence',52,'2024-02-22'),
+(53,53,'Bank Logs','Hacking proof',53,'2024-02-23'),
+(54,54,'CCTV Footage','Assault video',54,'2024-02-24'),
+(55,55,'Gold Chain','Robbery item',55,'2024-02-25'),
+(56,56,'Fake ID','Forgery proof',56,'2024-02-26'),
+(57,57,'House Lock','Burglary entry proof',57,'2024-02-27'),
+(58,58,'Missing Report','Student missing file',58,'2024-02-28'),
+(59,59,'Drug Packet','Narcotics seized',59,'2024-02-29'),
+(60,60,'Knife','Murder weapon',60,'2024-03-01'),
+
+(61,61,'Scooter','Theft recovery',61,'2024-03-02'),
+(62,62,'Bank Slip','Fraud proof',62,'2024-03-03'),
+(63,63,'Instagram Logs','Hacking proof',63,'2024-03-04'),
+(64,64,'CCTV Clip','Assault footage',64,'2024-03-05'),
+(65,65,'Cash Bag','Robbery evidence',65,'2024-03-06'),
+(66,66,'Fake Deed','Forgery document',66,'2024-03-07'),
+(67,67,'Door Lock','Burglary evidence',67,'2024-03-08'),
+(68,68,'Missing Photo','Missing case proof',68,'2024-03-09'),
+(69,69,'Drug Sample','Illegal drugs',69,'2024-03-10'),
+(70,70,'Knife','Murder weapon',70,'2024-03-11'),
+
+(71,71,'Gold Chain','Theft recovery',71,'2024-03-12'),
+(72,72,'Card Logs','Fraud proof',72,'2024-03-13'),
+(73,73,'Email Data','Phishing evidence',73,'2024-03-14'),
+(74,74,'CCTV Clip','Fight footage',74,'2024-03-15'),
+(75,75,'Cash','Robbery proof',75,'2024-03-16'),
+
+(76,76,'Agreement Paper','Forgery proof',76,'2024-03-17'),
+(77,77,'Broken Door','Burglary evidence',77,'2024-03-18'),
+(78,78,'Employee ID','Missing case proof',78,'2024-03-19'),
+(79,79,'Drug Packet','Illegal drugs',79,'2024-03-20'),
+(80,80,'Weapon','Murder weapon',80,'2024-03-21');
+select * from Evidence;
+-- 9. Victims Table
+CREATE TABLE Victims (
+    victim_id INT PRIMARY KEY,
+    victim_name VARCHAR(100),
+    age INT,
+    gender VARCHAR(10),
+    address VARCHAR(200),
+    phone_number VARCHAR(15) not null unique,
+    case_id INT,
+    FOREIGN KEY (case_id) REFERENCES Cases(case_id)
+);
+
+INSERT INTO Victims
+(victim_id, victim_name, age, gender, address, phone_number, case_id)
+VALUES
+(1,'Arun Kumar',29,'Male','Chennai','9876500001',1),
+(2,'Meena',34,'Female','Madurai','9876500002',2),
+(3,'Suresh',41,'Male','Coimbatore','9876500003',3),
+(4,'Lakshmi',25,'Female','Salem','9876500004',4),
+(5,'Vijay',38,'Male','Trichy','9876500005',5),
+(6,'Divya',30,'Female','Erode','9876500006',6),
+(7,'Karthik',45,'Male','Tenkasi','9876500007',7),
+(8,'Priya',27,'Female','Vellore','9876500008',8),
+(9,'Ramesh',52,'Male','Chennai','9876500009',9),
+(10,'Nithya',33,'Female','Madurai','9876500010',10),
+
+(11,'Manoj',28,'Male','Coimbatore','9876500011',11),
+(12,'Keerthi',36,'Female','Salem','9876500012',12),
+(13,'Arvind',40,'Male','Trichy','9876500013',13),
+(14,'Swathi',26,'Female','Erode','9876500014',14),
+(15,'Dinesh',31,'Male','Tenkasi','9876500015',15),
+(16,'Anitha',29,'Female','Vellore','9876500016',16),
+(17,'Ravi',48,'Male','Chennai','9876500017',17),
+(18,'Pooja',22,'Female','Madurai','9876500018',18),
+(19,'Sankar',37,'Male','Coimbatore','9876500019',19),
+(20,'Deepa',35,'Female','Salem','9876500020',20),
+
+(21,'Hari',44,'Male','Trichy','9876500021',21),
+(22,'Gayathri',30,'Female','Erode','9876500022',22),
+(23,'Mohan',39,'Male','Tenkasi','9876500023',23),
+(24,'Kavya',27,'Female','Vellore','9876500024',24),
+(25,'Prakash',50,'Male','Chennai','9876500025',25),
+(26,'Sangeetha',32,'Female','Madurai','9876500026',26),
+(27,'Vikram',41,'Male','Coimbatore','9876500027',27),
+(28,'Naveen',29,'Male','Salem','9876500028',28),
+(29,'Aishwarya',24,'Female','Trichy','9876500029',29),
+(30,'Rajesh',46,'Male','Erode','9876500030',30),
+
+(31,'Kiran',33,'Male','Tenkasi','9876500031',31),
+(32,'Megha',28,'Female','Vellore','9876500032',32),
+(33,'Surya',42,'Male','Chennai','9876500033',33),
+(34,'Divakar',37,'Male','Madurai','9876500034',34),
+(35,'Ramya',26,'Female','Coimbatore','9876500035',35),
+(36,'Vasanth',31,'Male','Salem','9876500036',36),
+(37,'Niranjan',45,'Male','Trichy','9876500037',37),
+(38,'Janani',23,'Female','Erode','9876500038',38),
+(39,'Arul',38,'Male','Tenkasi','9876500039',39),
+(40,'Lakshman',49,'Male','Vellore','9876500040',40),
+
+(41,'Bhavani',34,'Female','Chennai','9876500041',41),
+(42,'Selvam',36,'Male','Madurai','9876500042',42),
+(43,'Ishwarya',27,'Female','Coimbatore','9876500043',43),
+(44,'Prabhu',43,'Male','Salem','9876500044',44),
+(45,'Manikandan',39,'Male','Trichy','9876500045',45),
+(46,'Keerthana',25,'Female','Erode','9876500046',46),
+(47,'Gokul',30,'Male','Tenkasi','9876500047',47),
+(48,'Monisha',28,'Female','Vellore','9876500048',48),
+(49,'Sathish',44,'Male','Chennai','9876500049',49),
+(50,'Anbu',51,'Male','Madurai','9876500050',50),
+
+(51,'Saranya',32,'Female','Coimbatore','9876500051',51),
+(52,'Kumar',47,'Male','Salem','9876500052',52),
+(53,'Vidhya',29,'Female','Trichy','9876500053',53),
+(54,'Ashok',40,'Male','Erode','9876500054',54),
+(55,'Divya',26,'Female','Tenkasi','9876500055',55),
+(56,'Murugan',55,'Male','Vellore','9876500056',56),
+(57,'Siva',34,'Male','Chennai','9876500057',57),
+(58,'Meenakshi',31,'Female','Madurai','9876500058',58),
+(59,'Hariharan',38,'Male','Coimbatore','9876500059',59),
+(60,'Revathi',27,'Female','Salem','9876500060',60),
+
+(61,'Ganesh',42,'Male','Trichy','9876500061',61),
+(62,'Nandhini',24,'Female','Erode','9876500062',62),
+(63,'Praveen',33,'Male','Tenkasi','9876500063',63),
+(64,'Shalini',29,'Female','Vellore','9876500064',64),
+(65,'Raghu',48,'Male','Chennai','9876500065',65),
+(66,'Lavanya',35,'Female','Madurai','9876500066',66),
+(67,'Bala',41,'Male','Coimbatore','9876500067',67),
+(68,'Anand',37,'Male','Salem','9876500068',68),
+(69,'Geetha',30,'Female','Trichy','9876500069',69),
+(70,'Karthika',26,'Female','Erode','9876500070',70),
+
+(71,'Dharani',45,'Male','Tenkasi','9876500071',71),
+(72,'Sundar',39,'Male','Vellore','9876500072',72),
+(73,'Revathi',28,'Female','Chennai','9876500073',73),
+(74,'Muthu',52,'Male','Madurai','9876500074',74),
+(75,'Priyanka',31,'Female','Coimbatore','9876500075',75),
+(76,'Logesh',36,'Male','Salem','9876500076',76),
+(77,'Saran',40,'Male','Trichy','9876500077',77),
+(78,'Aarthi',27,'Female','Erode','9876500078',78),
+(79,'Vignesh',33,'Male','Tenkasi','9876500079',79),
+(80,'Nila',25,'Female','Vellore','9876500080',80),
+
+(81,'Arjun',29,'Male','Chennai','9876500081',1),
+(82,'Meera',34,'Female','Madurai','9876500082',2),
+(83,'Siva Kumar',41,'Male','Coimbatore','9876500083',3),
+(84,'Laksh',25,'Male','Salem','9876500084',4),
+(85,'Viji',38,'Female','Trichy','9876500085',5),
+(86,'Dharshan',30,'Male','Erode','9876500086',6),
+(87,'Karthi',45,'Male','Tenkasi','9876500087',7),
+(88,'Priyadharshini',27,'Female','Vellore','9876500088',8),
+(89,'Ragavan',52,'Male','Chennai','9876500089',9),
+(90,'Nithin',33,'Male','Madurai','9876500090',10),
+
+(91,'Mani',28,'Male','Coimbatore','9876500091',11),
+(92,'Keerthika',36,'Female','Salem','9876500092',12),
+(93,'Aravind',40,'Male','Trichy','9876500093',13),
+(94,'Swetha',26,'Female','Erode','9876500094',14),
+(95,'Dinesh Kumar',31,'Male','Tenkasi','9876500095',15),
+(96,'Anu',29,'Female','Vellore','9876500096',16),
+(97,'Raghul',48,'Male','Chennai','9876500097',17),
+(98,'Pavithra',22,'Female','Madurai','9876500098',18),
+(99,'Santhosh',37,'Male','Coimbatore','9876500099',19),
+(100,'Deepika',35,'Female','Salem','9876500100',20),
+
+(101,'Harihar',44,'Male','Trichy','9876500101',21),
+(102,'Gayathri Devi',30,'Female','Erode','9876500102',22),
+(103,'Mohan Raj',39,'Male','Tenkasi','9876500103',23),
+(104,'Kavitha',27,'Female','Vellore','9876500104',24),
+(105,'Prasanth',50,'Male','Chennai','9876500105',25),
+(106,'Sanjay',32,'Male','Madurai','9876500106',26),
+(107,'Vicky',41,'Male','Coimbatore','9876500107',27),
+(108,'Naveena',29,'Female','Salem','9876500108',28),
+(109,'Aishu',24,'Female','Trichy','9876500109',29),
+(110,'Raj Kumar',46,'Male','Erode','9876500110',30),
+
+(111,'Kiran Kumar',33,'Male','Tenkasi','9876500111',31),
+(112,'Meenakshi Devi',28,'Female','Vellore','9876500112',32),
+(113,'Surya Prakash',42,'Male','Chennai','9876500113',33),
+(114,'Divakar Rao',37,'Male','Madurai','9876500114',34),
+(115,'Ramya Devi',26,'Female','Coimbatore','9876500115',35),
+(116,'Vasanth Kumar',31,'Male','Salem','9876500116',36),
+(117,'Niranjan Rao',45,'Male','Trichy','9876500117',37),
+(118,'Janani Devi',23,'Female','Erode','9876500118',38),
+(119,'Arul Kumar',38,'Male','Tenkasi','9876500119',39),
+(120,'Lakshmanan',49,'Male','Vellore','9876500120',40),
+
+(121,'Bhavani Devi',34,'Female','Chennai','9876500121',41),
+(122,'Selva Kumar',36,'Male','Madurai','9876500122',42),
+(123,'Ishwarya Devi',27,'Female','Coimbatore','9876500123',43),
+(124,'Prabhu Kumar',43,'Male','Salem','9876500124',44),
+(125,'Manikandan Raj',39,'Male','Trichy','9876500125',45),
+(126,'Keerthana Devi',25,'Female','Erode','9876500126',46),
+(127,'Gokul Raj',30,'Male','Tenkasi','9876500127',47),
+(128,'Monisha Devi',28,'Female','Vellore','9876500128',48),
+(129,'Sathish Kumar',44,'Male','Chennai','9876500129',49),
+(130,'Anbu Raj',51,'Male','Madurai','9876500130',50),
+
+(131,'Saranya Devi',32,'Female','Coimbatore','9876500131',51),
+(132,'Kumaravel',47,'Male','Salem','9876500132',52),
+(133,'Vidhya Lakshmi',29,'Female','Trichy','9876500133',53),
+(134,'Ashok Kumar',40,'Male','Erode','9876500134',54),
+(135,'Divya Bharathi',26,'Female','Tenkasi','9876500135',55),
+(136,'Murugan Raj',55,'Male','Vellore','9876500136',56),
+(137,'Siva Prakash',34,'Male','Chennai','9876500137',57),
+(138,'Meenakshi Amma',31,'Female','Madurai','9876500138',58),
+(139,'Hariharan Raj',38,'Male','Coimbatore','9876500139',59),
+(140,'Revathi Devi',27,'Female','Salem','9876500140',60),
+
+(141,'Ganesh Kumar',42,'Male','Trichy','9876500141',61),
+(142,'Nandhini Devi',24,'Female','Erode','9876500142',62),
+(143,'Praveen Kumar',33,'Male','Tenkasi','9876500143',63),
+(144,'Shalini Devi',29,'Female','Vellore','9876500144',64),
+(145,'Raghu Raman',48,'Male','Chennai','9876500145',65),
+(146,'Lavanya Devi',35,'Female','Madurai','9876500146',66),
+(147,'Bala Murugan',41,'Male','Coimbatore','9876500147',67),
+(148,'Anand Raj',37,'Male','Salem','9876500148',68),
+(149,'Geetha Devi',30,'Female','Trichy','9876500149',69),
+(150,'Karthika Devi',26,'Female','Erode','9876500150',70);
+
+select * from Victims;
+
+-- 10. PrisonRecords Table
+CREATE TABLE PrisonRecords (
+    prison_id INT PRIMARY KEY,
+    criminal_id INT,
+    prison_name VARCHAR(100),
+    sentence_years INT,
+    entry_date DATE,
+    release_date DATE,
+    FOREIGN KEY (criminal_id) REFERENCES Criminals(criminal_id)
+);
+INSERT INTO PrisonRecords (prison_id, criminal_id, prison_name, sentence_years, entry_date, release_date)
+VALUES
+(1,1,'Central Jail Chennai',1,'2015-01-01','2016-01-01'),
+(2,2,'Madurai Central Prison',2,'2015-01-02','2017-01-02'),
+(3,3,'Coimbatore Prison',3,'2015-01-03','2018-01-03'),
+(4,4,'Trichy Central Prison',4,'2015-01-04','2019-01-04'),
+(5,5,'Salem District Jail',5,'2015-01-05','2020-01-05'),
+(6,6,'Central Jail Chennai',6,'2015-01-06','2021-01-06'),
+(7,7,'Madurai Central Prison',7,'2015-01-07','2022-01-07'),
+(8,8,'Coimbatore Prison',8,'2015-01-08','2023-01-08'),
+(9,9,'Trichy Central Prison',9,'2015-01-09','2024-01-09'),
+(10,10,'Salem District Jail',10,'2015-01-10','2025-01-10'),
+
+(11,11,'Central Jail Chennai',1,'2015-01-11','2016-01-11'),
+(12,12,'Madurai Central Prison',2,'2015-01-12','2017-01-12'),
+(13,13,'Coimbatore Prison',3,'2015-01-13','2018-01-13'),
+(14,14,'Trichy Central Prison',4,'2015-01-14','2019-01-14'),
+(15,15,'Salem District Jail',5,'2015-01-15','2020-01-15'),
+(16,16,'Central Jail Chennai',6,'2015-01-16','2021-01-16'),
+(17,17,'Madurai Central Prison',7,'2015-01-17','2022-01-17'),
+(18,18,'Coimbatore Prison',8,'2015-01-18','2023-01-18'),
+(19,19,'Trichy Central Prison',9,'2015-01-19','2024-01-19'),
+(20,20,'Salem District Jail',10,'2015-01-20','2025-01-20'),
+
+
+(21,21,'Central Jail Chennai',1,'2015-01-21','2016-01-21'),
+(22,22,'Madurai Central Prison',2,'2015-01-22','2017-01-22'),
+(23,23,'Coimbatore Prison',3,'2015-01-23','2018-01-23'),
+(24,24,'Trichy Central Prison',4,'2015-01-24','2019-01-24'),
+(25,25,'Salem District Jail',5,'2015-01-25','2020-01-25'),
+(26,26,'Central Jail Chennai',6,'2015-01-26','2021-01-26'),
+(27,27,'Madurai Central Prison',7,'2015-01-27','2022-01-27'),
+(28,28,'Coimbatore Prison',8,'2015-01-28','2023-01-28'),
+(29,29,'Trichy Central Prison',9,'2015-01-29','2024-01-29'),
+(30,30,'Salem District Jail',10,'2015-01-30','2025-01-30'),
+
+(31,31,'Central Jail Chennai',1,'2015-01-31','2016-01-31'),
+(32,32,'Madurai Central Prison',2,'2015-02-01','2017-02-01'),
+(33,33,'Coimbatore Prison',3,'2015-02-02','2018-02-02'),
+(34,34,'Trichy Central Prison',4,'2015-02-03','2019-02-03'),
+(35,35,'Salem District Jail',5,'2015-02-04','2020-02-04'),
+(36,36,'Central Jail Chennai',6,'2015-02-05','2021-02-05'),
+(37,37,'Madurai Central Prison',7,'2015-02-06','2022-02-06'),
+(38,38,'Coimbatore Prison',8,'2015-02-07','2023-02-07'),
+(39,39,'Trichy Central Prison',9,'2015-02-08','2024-02-08'),
+(40,40,'Salem District Jail',10,'2015-02-09','2025-02-09'),
+
+(41,41,'Central Jail Chennai',1,'2015-02-10','2016-02-10'),
+(42,42,'Madurai Central Prison',2,'2015-02-11','2017-02-11'),
+(43,43,'Coimbatore Prison',3,'2015-02-12','2018-02-12'),
+(44,44,'Trichy Central Prison',4,'2015-02-13','2019-02-13'),
+(45,45,'Salem District Jail',5,'2015-02-14','2020-02-14'),
+(46,46,'Central Jail Chennai',6,'2015-02-15','2021-02-15'),
+(47,47,'Madurai Central Prison',7,'2015-02-16','2022-02-16'),
+(48,48,'Coimbatore Prison',8,'2015-02-17','2023-02-17'),
+(49,49,'Trichy Central Prison',9,'2015-02-18','2024-02-18'),
+(50,50,'Salem District Jail',10,'2015-02-19','2025-02-19'),
+
+(51,51,'Central Jail Chennai',1,'2015-02-20','2016-02-20'),
+(52,52,'Madurai Central Prison',2,'2015-02-21','2017-02-21'),
+(53,53,'Coimbatore Prison',3,'2015-02-22','2018-02-22'),
+(54,54,'Trichy Central Prison',4,'2015-02-23','2019-02-23'),
+(55,55,'Salem District Jail',5,'2015-02-24','2020-02-24'),
+(56,56,'Central Jail Chennai',6,'2015-02-25','2021-02-25'),
+(57,57,'Madurai Central Prison',7,'2015-02-26','2022-02-26'),
+(58,58,'Coimbatore Prison',8,'2015-02-27','2023-02-27'),
+(59,59,'Trichy Central Prison',9,'2015-02-28','2024-02-28'),
+(60,60,'Salem District Jail',10,'2015-03-01','2025-03-01'),
+
+(61,61,'Central Jail Chennai',1,'2015-03-02','2016-03-02'),
+(62,62,'Madurai Central Prison',2,'2015-03-03','2017-03-03'),
+(63,63,'Coimbatore Prison',3,'2015-03-04','2018-03-04'),
+(64,64,'Trichy Central Prison',4,'2015-03-05','2019-03-05'),
+(65,65,'Salem District Jail',5,'2015-03-06','2020-03-06'),
+(66,66,'Central Jail Chennai',6,'2015-03-07','2021-03-07'),
+(67,67,'Madurai Central Prison',7,'2015-03-08','2022-03-08'),
+(68,68,'Coimbatore Prison',8,'2015-03-09','2023-03-09'),
+(69,69,'Trichy Central Prison',9,'2015-03-10','2024-03-10'),
+(70,70,'Salem District Jail',10,'2015-03-11','2025-03-11'),
+
+(71,71,'Central Jail Chennai',1,'2015-03-12','2016-03-12'),
+(72,72,'Madurai Central Prison',2,'2015-03-13','2017-03-13'),
+(73,73,'Coimbatore Prison',3,'2015-03-14','2018-03-14'),
+(74,74,'Trichy Central Prison',4,'2015-03-15','2019-03-15'),
+(75,75,'Salem District Jail',5,'2015-03-16','2020-03-16'),
+(76,76,'Central Jail Chennai',6,'2015-03-17','2021-03-17'),
+(77,77,'Madurai Central Prison',7,'2015-03-18','2022-03-18'),
+(78,78,'Coimbatore Prison',8,'2015-03-19','2023-03-19'),
+(79,79,'Trichy Central Prison',9,'2015-03-20','2024-03-20'),
+(80,80,'Salem District Jail',10,'2015-03-21','2025-03-21'),
+
+(81,81,'Central Jail Chennai',1,'2015-03-22','2016-03-22'),
+(82,82,'Madurai Central Prison',2,'2015-03-23','2017-03-23'),
+(83,83,'Coimbatore Prison',3,'2015-03-24','2018-03-24'),
+(84,84,'Trichy Central Prison',4,'2015-03-25','2019-03-25'),
+(85,85,'Salem District Jail',5,'2015-03-26','2020-03-26'),
+(86,86,'Central Jail Chennai',6,'2015-03-27','2021-03-27'),
+(87,87,'Madurai Central Prison',7,'2015-03-28','2022-03-28'),
+(88,88,'Coimbatore Prison',8,'2015-03-29','2023-03-29'),
+(89,89,'Trichy Central Prison',9,'2015-03-30','2024-03-30'),
+(90,90,'Salem District Jail',10,'2015-03-31','2025-03-31'),
+
+(91,91,'Central Jail Chennai',1,'2015-04-01','2016-04-01'),
+(92,92,'Madurai Central Prison',2,'2015-04-02','2017-04-02'),
+(93,93,'Coimbatore Prison',3,'2015-04-03','2018-04-03'),
+(94,94,'Trichy Central Prison',4,'2015-04-04','2019-04-04'),
+(95,95,'Salem District Jail',5,'2015-04-05','2020-04-05'),
+(96,96,'Central Jail Chennai',6,'2015-04-06','2021-04-06'),
+(97,97,'Madurai Central Prison',7,'2015-04-07','2022-04-07'),
+(98,98,'Coimbatore Prison',8,'2015-04-08','2023-04-08'),
+(99,99,'Trichy Central Prison',9,'2015-04-09','2024-04-09'),
+(100,100,'Salem District Jail',10,'2015-04-10','2025-04-10');
+select * from PrisonRecords;
+
+--1.Which prison has the highest number of criminals?
+SELECT prison_name, COUNT(*) AS total_criminals
+FROM PrisonRecords
+GROUP BY prison_name
+ORDER BY total_criminals DESC
+LIMIT 1;
+
+--2. Officer handled maximum cases
+SELECT officer_id, COUNT(*) AS cases_handled
+FROM Cases
+GROUP BY officer_id
+ORDER BY cases_handled DESC
+LIMIT 1;
+
+--3. No case handled officer list
+SELECT o.*
+FROM Officers o
+LEFT JOIN Cases c ON o.officer_id = c.officer_id
+WHERE c.officer_id IS NULL;
+
+--4. Complaint but FIR NOT filed (gap detection)
+SELECT c.*
+FROM Complaints c
+LEFT JOIN FIR f ON c.complaint_id = f.complaint_id
+WHERE f.complaint_id IS NULL;
+
+--5. Same criminal involved in multiple cases
+SELECT criminal_id, COUNT(*) AS case_count
+FROM Cases
+GROUP BY criminal_id
+HAVING COUNT(*) > 1;
+
+--6. Court handling highest number of cases
+SELECT court_id, COUNT(*) AS total_cases
+FROM Cases
+GROUP BY court_id
+ORDER BY total_cases DESC
+LIMIT 1;
+
+--7. Most active police station (complaints + FIR combined)
+SELECT 
+    c.station_id,
+    COUNT(DISTINCT c.complaint_id) + COUNT(DISTINCT f.fir_id) AS activity_score
+FROM Complaints c
+LEFT JOIN FIR f ON c.station_id = f.station_id
+GROUP BY c.station_id
+ORDER BY activity_score DESC
+LIMIT 1;
+
+--8. Longest prison stay criminal
+SELECT 
+    criminal_id,
+    MAX(release_date - entry_date) AS days_in_prison
+FROM PrisonRecords
+GROUP BY criminal_id
+ORDER BY days_in_prison DESC
+LIMIT 1;
+
+--9. Crime type with highest criminals
+SELECT crime_type, COUNT(*) AS total
+FROM Criminals
+GROUP BY crime_type
+ORDER BY total DESC
+LIMIT 1;
+
+--10. Officers who never collected evidence
+SELECT o.*
+FROM Officers o
+LEFT JOIN Evidence e ON o.officer_id = e.collected_by
+WHERE e.collected_by IS NULL;
+
+--11. Case where evidence count is 0
+SELECT c.case_id
+FROM Cases c
+LEFT JOIN Evidence e ON c.case_id = e.case_id
+WHERE e.case_id IS NULL;
+
+--12. Station with highest FIR rate
+SELECT station_id, COUNT(*) AS fir_count
+FROM FIR
+GROUP BY station_id
+ORDER BY fir_count DESC
+LIMIT 1;
+
+--13. Criminals with NO prison record (important security gap)
+SELECT c.*
+FROM Criminals c
+LEFT JOIN PrisonRecords p ON c.criminal_id = p.criminal_id
+WHERE p.criminal_id IS NULL;
+
+--14. Case timeline inconsistency check (future filed date)
+SELECT *
+FROM Cases
+WHERE filed_date > CURRENT_DATE;
+
+--15. Officer assigned to most different criminals
+SELECT officer_id, COUNT(DISTINCT criminal_id) AS unique_criminals
+FROM Cases
+GROUP BY officer_id
+ORDER BY unique_criminals DESC
+LIMIT 1;
+
+--16. Station where no complaints exist
+SELECT p.*
+FROM PoliceStations p
+LEFT JOIN Complaints c ON p.station_id = c.station_id
+WHERE c.station_id IS NULL;
+
+--17. Court with no cases
+SELECT co.*
+FROM Courts co
+LEFT JOIN Cases c ON co.court_id = c.court_id
+WHERE c.court_id IS NULL;
+
+--18. Criminal arrested most recently
+SELECT *
+FROM Criminals
+ORDER BY arrest_date DESC
+LIMIT 1;
+
+--19. Officer who created most FIRs
+SELECT officer_id, COUNT(*) AS fir_count
+FROM FIR
+GROUP BY officer_id
+ORDER BY fir_count DESC
+LIMIT 1;
+
+--20. Complaint types never converted to FIR
+SELECT complaint_type
+FROM Complaints c
+LEFT JOIN FIR f ON c.complaint_id = f.complaint_id
+WHERE f.complaint_id IS NULL
+GROUP BY complaint_type;
+
+--21. Criminals with longest sentence years
+SELECT *
+FROM PrisonRecords
+ORDER BY sentence_years DESC
+LIMIT 1;
+
+--22. Officers working in most active stations
+SELECT station_id, COUNT(*) AS officer_count
+FROM Officers
+GROUP BY station_id
+ORDER BY officer_count DESC
+LIMIT 1;
+
+--23. Cases without court assignment
+SELECT *
+FROM Cases
+WHERE court_id IS NULL;
+
+--24. Evidence collected by each officer efficiency
+SELECT collected_by, COUNT(*) AS evidence_collected
+FROM Evidence
+GROUP BY collected_by
+ORDER BY evidence_collected DESC;
+
+--25. Stations with equal complaints and FIRs
+SELECT c.station_id
+FROM Complaints c
+JOIN FIR f ON c.station_id = f.station_id
+GROUP BY c.station_id
+HAVING COUNT(c.complaint_id) = COUNT(f.fir_id);
+
+--26. Criminals with same crime type repetition
+SELECT crime_type, COUNT(*) AS freq
+FROM Criminals
+GROUP BY crime_type
+HAVING COUNT(*) > 5;
+
+--27. Cases involving same officer + criminal combo
+SELECT officer_id, criminal_id, COUNT(*) AS times
+FROM Cases
+GROUP BY officer_id, criminal_id
+HAVING COUNT(*) > 1;
+
+--28. Station performance score (complaints handled vs FIR ratio)
+SELECT 
+    p.station_id,
+    COALESCE(c.complaints, 0) * 1.0 / NULLIF(COALESCE(f.firs, 0), 0) AS ratio
+FROM PoliceStations p
+LEFT JOIN (
+    SELECT station_id, COUNT(*) AS complaints
+    FROM Complaints
+    GROUP BY station_id
+) c ON p.station_id = c.station_id
+LEFT JOIN (
+    SELECT station_id, COUNT(*) AS firs
+    FROM FIR
+    GROUP BY station_id
+) f ON p.station_id = f.station_id;
+
+--29. Criminals who served multiple prison terms
+SELECT criminal_id, COUNT(*) AS prison_terms
+FROM PrisonRecords
+GROUP BY criminal_id
+HAVING COUNT(*) > 1;
+
+--30. FULL SYSTEM INTELLIGENCE QUERY (complex join view)
+SELECT 
+    c.case_id,
+    cr.criminal_name,
+    o.officer_name,
+    co.court_name,
+    COUNT(e.evidence_id) AS evidence_count
+FROM Cases c
+LEFT JOIN Criminals cr ON c.criminal_id = cr.criminal_id
+LEFT JOIN Officers o ON c.officer_id = o.officer_id
+LEFT JOIN Courts co ON c.court_id = co.court_id
+LEFT JOIN Evidence e ON c.case_id = e.case_id
+GROUP BY 
+    c.case_id,
+    cr.criminal_name,
+    o.officer_name,
+    co.court_name;
